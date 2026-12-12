@@ -332,74 +332,107 @@ def screener_4(sym, daily, weekly, mcap):
 
 # ─── Scan ────────────────────────────────────────────────────────────────────
 
-progress_data = {"status": "idle", "done": 0, "total": 0, "message": "", "elapsed": 0.0, "results": None}
+scan_lock = threading.Lock()
+current_scan_id = 0
+progress_data = {
+    "status": "idle",
+    "done": 0,
+    "total": 0,
+    "message": "",
+    "elapsed": 0.0,
+    "last_updated": 0.0,
+    "results": None
+}
 
-def run_scan():
+def run_scan(scan_id):
     global progress_data
     scan_start = time.time()
-    stocks = get_nse_stocks()
-    results = {"s1":[], "s2":[], "s3":[], "s4":[],
-               "timestamp": datetime.now().strftime("%d %b %Y, %I:%M %p"),
-               "elapsed_seconds": 0.0}
+    try:
+        CHART_DATA_CACHE.clear()
+        stocks = get_nse_stocks()
+        results = {"s1":[], "s2":[], "s3":[], "s4":[],
+                   "timestamp": datetime.now().strftime("%d %b %Y, %I:%M %p"),
+                   "elapsed_seconds": 0.0}
 
-    progress_data = {
-        "status": "running",
-        "done": 0,
-        "total": len(stocks),
-        "message": "Fetching stock universe & latest Bhavcopy...",
-        "elapsed": 0.0,
-        "results": results
-    }
+        if scan_id != current_scan_id:
+            return
+        progress_data = {
+            "status": "running",
+            "done": 0,
+            "total": len(stocks),
+            "message": "Fetching stock universe & latest Bhavcopy...",
+            "elapsed": 0.0,
+            "last_updated": time.time(),
+            "results": results
+        }
 
-    # Fetch Bhavcopy once in 0.35s for the whole market
-    bhav_dict = get_latest_bhavcopy()
+        # Fetch Bhavcopy once in 0.35s for the whole market
+        bhav_dict = get_latest_bhavcopy()
 
-    BATCH = 50
-    for i in range(0, len(stocks), BATCH):
-        batch = stocks[i:i+BATCH]
-        elapsed = round(time.time() - scan_start, 1)
-        progress_data["message"] = f"Scanning {i+1}–{min(i+BATCH, len(stocks))} of {len(stocks)}..."
-        progress_data["elapsed"] = elapsed
-        try:
-            raw = yf.download(batch, period="2y", interval="1d",
-                              group_by="ticker", auto_adjust=True,
-                              progress=False, threads=True)
-        except Exception:
-            progress_data["done"] += len(batch)
-            continue
-
-        for sym in batch:
+        BATCH = 50
+        for i in range(0, len(stocks), BATCH):
+            if scan_id != current_scan_id:
+                return
+            batch = stocks[i:i+BATCH]
+            elapsed = round(time.time() - scan_start, 1)
+            progress_data["message"] = f"Scanning {i+1}–{min(i+BATCH, len(stocks))} of {len(stocks)}..."
+            progress_data["elapsed"] = elapsed
+            progress_data["last_updated"] = time.time()
             try:
-                df_sym = raw[sym].copy() if len(batch) > 1 else raw.copy()
-                if df_sym.empty or len(df_sym) < 60: continue
-                # Strip timezone if present so resample and index behave consistently
-                if df_sym.index.tz is not None:
-                    df_sym.index = df_sym.index.tz_localize(None)
-                # Fill missing latest-day data from pre-downloaded Bhavcopy (0ms)
-                df_sym = fill_missing_from_bhavcopy(df_sym, sym, bhav_dict)
-                df_sym = df_sym.dropna(subset=["Close"])
-                RAW_STOCK_DATA[sym.replace(".NS", "")] = df_sym
-                latest_close = df_sym["Close"].iloc[-1]
-                mcap = get_cached_mcap(sym, latest_close)
-                daily, weekly = compute_indicators(df_sym)
-                for fn, key in [(screener_1,"s1"),(screener_2,"s2"),(screener_3,"s3"),(screener_4,"s4")]:
-                    r = fn(sym, daily, weekly, mcap)
-                    if r: results[key].append(r)
-            except: pass
-            finally: progress_data["done"] += 1
+                raw = yf.download(batch, period="2y", interval="1d",
+                                  group_by="ticker", auto_adjust=True,
+                                  progress=False, threads=True, timeout=20)
+            except Exception:
+                progress_data["done"] += len(batch)
+                progress_data["last_updated"] = time.time()
+                continue
 
-        # Real-time streaming update to frontend on every batch:
-        progress_data["results"] = results
-        progress_data["elapsed"] = round(time.time() - scan_start, 1)
+            for sym in batch:
+                if scan_id != current_scan_id:
+                    return
+                try:
+                    df_sym = raw[sym].copy() if len(batch) > 1 else raw.copy()
+                    if df_sym.empty or len(df_sym) < 60: continue
+                    # Strip timezone if present so resample and index behave consistently
+                    if df_sym.index.tz is not None:
+                        df_sym.index = df_sym.index.tz_localize(None)
+                    # Fill missing latest-day data from pre-downloaded Bhavcopy (0ms)
+                    df_sym = fill_missing_from_bhavcopy(df_sym, sym, bhav_dict)
+                    df_sym = df_sym.dropna(subset=["Close"])
+                    RAW_STOCK_DATA[sym.replace(".NS", "")] = df_sym
+                    latest_close = df_sym["Close"].iloc[-1]
+                    mcap = get_cached_mcap(sym, latest_close)
+                    daily, weekly = compute_indicators(df_sym)
+                    for fn, key in [(screener_1,"s1"),(screener_2,"s2"),(screener_3,"s3"),(screener_4,"s4")]:
+                        r = fn(sym, daily, weekly, mcap)
+                        if r: results[key].append(r)
+                except: pass
+                finally: progress_data["done"] += 1
 
-    total_time = round(time.time() - scan_start, 1)
-    results["elapsed_seconds"] = total_time
-    progress_data.update({
-        "status": "done",
-        "results": results,
-        "elapsed": total_time,
-        "message": f"Scan complete in {total_time}s."
-    })
+            # Real-time streaming update to frontend on every batch:
+            progress_data["results"] = results
+            progress_data["elapsed"] = round(time.time() - scan_start, 1)
+            progress_data["last_updated"] = time.time()
+
+        if scan_id != current_scan_id:
+            return
+        total_time = round(time.time() - scan_start, 1)
+        results["elapsed_seconds"] = total_time
+        progress_data.update({
+            "status": "done",
+            "results": results,
+            "elapsed": total_time,
+            "last_updated": time.time(),
+            "message": f"Scan complete in {total_time}s."
+        })
+    except Exception as e:
+        if scan_id == current_scan_id:
+            progress_data.update({
+                "status": "error",
+                "elapsed": round(time.time() - scan_start, 1),
+                "last_updated": time.time(),
+                "message": f"Scan failed: {e}"
+            })
 
 # ─── Routes ───────────────────────────────────────────────────────────────────
 
@@ -409,10 +442,30 @@ def index():
 
 @app.route("/start-scan", methods=["POST"])
 def start_scan():
-    if progress_data.get("status") == "running":
-        return jsonify({"error": "Scan already running"}), 400
-    threading.Thread(target=run_scan, daemon=True).start()
-    return jsonify({"ok": True})
+    global current_scan_id, progress_data
+    force = request.args.get("force") == "1"
+    with scan_lock:
+        is_running = progress_data.get("status") == "running"
+        stale = (time.time() - progress_data.get("last_updated", 0.0)) > 180
+        if is_running and not stale and not force:
+            return jsonify({
+                "ok": True,
+                "already_running": True,
+                "elapsed": progress_data.get("elapsed", 0.0)
+            })
+        current_scan_id += 1
+        scan_id = current_scan_id
+        progress_data = {
+            "status": "running",
+            "done": 0,
+            "total": 0,
+            "message": "Initialising pipeline...",
+            "elapsed": 0.0,
+            "last_updated": time.time(),
+            "results": None
+        }
+    threading.Thread(target=run_scan, args=(scan_id,), daemon=True).start()
+    return jsonify({"ok": True, "already_running": False})
 
 @app.route("/progress")
 def progress():

@@ -1987,24 +1987,43 @@ function selectTab(panelId) {
 }
 
 // ─── Scan Execution & Polling ──────────────────────────────────────────────────
-function startScan() {
-  fetch('/start-scan', { method: 'POST' })
+function attachRunningScan(initialElapsedSec = 0) {
+  const scanBtn = document.getElementById('scanBtn');
+  scanBtn.disabled = true;
+  scanBtn.innerHTML = '<span class="btn-icon">⏳</span> Scanning NSE...';
+  document.getElementById('progress-wrap').style.display = 'block';
+
+  scanStartTime = Date.now() - (initialElapsedSec * 1000);
+  if (timerTicker) clearInterval(timerTicker);
+  timerTicker = setInterval(() => {
+    const sec = ((Date.now() - scanStartTime) / 1000).toFixed(1);
+    document.getElementById('progress-timer').textContent = `⏱️ ${sec}s`;
+  }, 100);
+
+  pollProgress();
+}
+
+function startScan(force = false) {
+  const url = force ? '/start-scan?force=1' : '/start-scan';
+  fetch(url, { method: 'POST' })
     .then(r => r.json())
     .then(data => {
-      if (data.error) { alert(data.error); return; }
-      const scanBtn = document.getElementById('scanBtn');
-      scanBtn.disabled = true;
-      scanBtn.innerHTML = '<span class="btn-icon">⏳</span> Scanning NSE...';
-      document.getElementById('progress-wrap').style.display = 'block';
-
-      scanStartTime = Date.now();
-      if (timerTicker) clearInterval(timerTicker);
-      timerTicker = setInterval(() => {
-        const sec = ((Date.now() - scanStartTime) / 1000).toFixed(1);
-        document.getElementById('progress-timer').textContent = `⏱️ ${sec}s`;
-      }, 100);
-
-      pollProgress();
+      if (data.error) {
+        if (String(data.error).toLowerCase().includes('already running')) {
+          showToast('Scan already running — attaching to live progress');
+          attachRunningScan(data.elapsed || 0);
+          return;
+        }
+        showToast(data.error);
+        return;
+      }
+      if (data.already_running) {
+        showToast('Scan already in progress — resuming live feed');
+      }
+      attachRunningScan(data.elapsed || 0);
+    })
+    .catch(() => {
+      showToast('Failed to reach scan endpoint');
     });
 }
 
@@ -2025,14 +2044,21 @@ function pollProgress() {
           renderAllResults(data.results, data.status === 'running');
         }
 
-        if (data.status === 'done') {
+        if (data.status === 'done' || data.status === 'error') {
           clearInterval(pollTimer);
           if (timerTicker) clearInterval(timerTicker);
 
           document.getElementById('progress-wrap').style.display = 'none';
           const scanBtn = document.getElementById('scanBtn');
           scanBtn.disabled = false;
-          scanBtn.innerHTML = '<span class="btn-icon">⚡</span> Run Again';
+          scanBtn.innerHTML = data.status === 'error'
+            ? '<span class="btn-icon">⚡</span> Retry Screeners'
+            : '<span class="btn-icon">⚡</span> Run Again';
+
+          if (data.status === 'error') {
+            showToast(data.message || 'Scan failed — click Retry Screeners');
+            return;
+          }
 
           const finalSec = data.elapsed || ((Date.now() - scanStartTime) / 1000).toFixed(1);
           const timeMsg = `Last scan: ${data.results ? data.results.timestamp : 'Just now'} <span class="runtime-pill">⚡ Completed in ${finalSec}s</span>`;
@@ -2046,6 +2072,25 @@ function pollProgress() {
       });
   }, 1000);
 }
+
+// Sync UI on load/refresh if a scan is already running or completed on the server
+function syncScanStateOnLoad() {
+  fetch('/progress')
+    .then(r => r.json())
+    .then(data => {
+      if (data.status === 'running') {
+        if (data.results) renderAllResults(data.results, true);
+        attachRunningScan(data.elapsed || 0);
+      } else if (data.status === 'done' && data.results) {
+        renderAllResults(data.results, false);
+        const scanBtn = document.getElementById('scanBtn');
+        if (scanBtn) scanBtn.innerHTML = '<span class="btn-icon">⚡</span> Run Again';
+      }
+    })
+    .catch(() => {});
+}
+
+syncScanStateOnLoad();
 
 // ─── Consolidated CSV Export ───────────────────────────────────────────────────
 function formatDateForFile() {
