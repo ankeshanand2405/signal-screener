@@ -1,10 +1,11 @@
-from flask import Flask, render_template, jsonify, request
+from flask import Flask, render_template, jsonify, request, redirect
 import yfinance as yf
 import pandas as pd
 import numpy as np
 from datetime import datetime, date, timedelta
 import requests
 from io import StringIO
+import gzip
 import time
 import threading
 import json
@@ -548,6 +549,44 @@ def start_scan():
 @app.route("/progress")
 def progress():
     return jsonify(progress_data)
+
+TC_SYMBOL_CACHE = {"fetched_at": 0.0, "map": {}}
+TC_CACHE_LOCK = threading.Lock()
+
+def get_tradingcharts_url(symbol):
+    """Resolve an NSE ticker to Dhan TradingCharts (tradingcharts.co) exact deep-link URL."""
+    clean_sym = symbol.replace(".NS", "").strip().upper()
+    now = time.time()
+    if not TC_SYMBOL_CACHE["map"] or (now - TC_SYMBOL_CACHE["fetched_at"]) > 86400:
+        with TC_CACHE_LOCK:
+            if not TC_SYMBOL_CACHE["map"] or (time.time() - TC_SYMBOL_CACHE["fetched_at"]) > 86400:
+                try:
+                    resp = requests.get(
+                        "https://symbolmaster.tradingcharts.co/symbolmaster.gz",
+                        headers={"User-Agent": "Mozilla/5.0"},
+                        timeout=15
+                    )
+                    resp.raise_for_status()
+                    raw_master = json.loads(gzip.decompress(resp.content).decode("utf-8"))
+                    mapping = {}
+                    for v in raw_master.values():
+                        if isinstance(v, list) and len(v) >= 6 and v[0] == "NSE" and v[1] == "E" and v[5] == "EQUITY":
+                            sym_name = str(v[4]).strip().upper()
+                            sec_id = int(v[2])
+                            if sym_name and sec_id > 0:
+                                mapping[sym_name] = f"NSEE{sec_id}:{sym_name}"
+                    if mapping:
+                        TC_SYMBOL_CACHE["map"] = mapping
+                        TC_SYMBOL_CACHE["fetched_at"] = time.time()
+                except Exception as e:
+                    print(f"Notice: TradingCharts symbolmaster fetch skipped ({e})")
+
+    tc_token = TC_SYMBOL_CACHE["map"].get(clean_sym, f"NSE:{clean_sym}")
+    return f"https://tradingcharts.co/terminal?symbol={tc_token}"
+
+@app.route("/open/tradingcharts/<symbol>")
+def open_tradingcharts(symbol):
+    return redirect(get_tradingcharts_url(symbol))
 
 def get_stock_chart_payload(clean_sym, timeframe="D"):
     clean_sym = clean_sym.replace(".NS", "").strip().upper()

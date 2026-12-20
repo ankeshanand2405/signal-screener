@@ -765,6 +765,70 @@
     transform: translate(1px, -1px);
   }
 
+  .sym-ext-link.is-tc {
+    color: var(--green);
+    opacity: 0.85;
+  }
+
+  .sym-ext-link.is-tc:hover {
+    color: var(--green);
+    background: var(--green-soft);
+  }
+
+  /* Chart Platform Switcher (TradingView vs TradingCharts) */
+  .platform-switch {
+    display: inline-flex;
+    align-items: center;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .plat-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--sub);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .plat-btn:hover {
+    color: var(--text);
+  }
+
+  .plat-btn.plat-btn-tv.active {
+    background: rgba(59, 130, 246, 0.16);
+    color: var(--accent);
+    border-color: rgba(59, 130, 246, 0.35);
+  }
+
+  .plat-btn.plat-btn-tc.active {
+    background: var(--green-soft);
+    color: var(--green);
+    border-color: var(--green-border);
+  }
+
+  .tc-chart-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: var(--bg);
+    display: none;
+  }
+
+  .modal-ext-btn.active-ext {
+    box-shadow: 0 0 0 1px currentColor inset;
+    font-weight: 600;
+  }
+
   .sym-link {
     display: inline-flex;
     align-items: center;
@@ -987,6 +1051,18 @@
     color: var(--accent);
     border-color: var(--accent);
     background: rgba(59, 130, 246, 0.1);
+  }
+
+  .modal-tc-btn {
+    color: var(--green);
+    border-color: var(--green-border);
+    background: var(--green-soft);
+  }
+
+  .modal-tc-btn:hover {
+    color: var(--green);
+    border-color: var(--green);
+    background: rgba(16, 185, 129, 0.22);
   }
 
   .modal-close-btn {
@@ -1310,6 +1386,10 @@
     <span class="logo-badge">GOLDEN MODEL · TV ALIGNED</span>
   </div>
   <div class="header-right">
+    <div class="platform-switch" title="Choose default chart platform for both in-screen modal view and external open links">
+      <button type="button" class="plat-btn plat-btn-tv active" onclick="setChartPlatform('tv')">TradingView</button>
+      <button type="button" class="plat-btn plat-btn-tc" onclick="setChartPlatform('tc')">TradingCharts</button>
+    </div>
     <div class="market-status-badge" title="Data pipeline connected to NSE master universe & official Bhavcopy EOD">
       <span class="pulse-dot"></span>
       <span>NSE EOD ACTIVE</span>
@@ -1610,7 +1690,7 @@ function setTheme(theme) {
   const icon = document.getElementById('themeIcon');
   if (icon) icon.textContent = theme === 'dark' ? '☀️' : '🌙';
   const overlay = document.getElementById('chart-modal-overlay');
-  if (overlay && overlay.classList.contains('active') && currentChartData) {
+  if (overlay && overlay.classList.contains('active') && currentChartData && chartPlatform === 'tv') {
     drawLightweightChart(currentChartData);
   }
 }
@@ -1651,6 +1731,54 @@ function tvLink(symbol) {
   return `https://in.tradingview.com/chart/?symbol=NSE%3A${encodeURIComponent(symbol)}`;
 }
 
+function tcLink(symbol) {
+  return `/open/tradingcharts/${encodeURIComponent(symbol)}`;
+}
+
+let chartPlatform = localStorage.getItem('pinaka_chart_platform') === 'tc' ? 'tc' : 'tv';
+let tcLoadTimer = null;
+
+function activeExtLink(symbol) {
+  return chartPlatform === 'tc' ? tcLink(symbol) : tvLink(symbol);
+}
+
+function activeExtTitle(symbol) {
+  return chartPlatform === 'tc'
+    ? `Open ${symbol} on Dhan TradingCharts`
+    : `Open ${symbol} on TradingView`;
+}
+
+function syncPlatformUI() {
+  document.querySelectorAll('.plat-btn-tv').forEach(b => b.classList.toggle('active', chartPlatform === 'tv'));
+  document.querySelectorAll('.plat-btn-tc').forEach(b => b.classList.toggle('active', chartPlatform === 'tc'));
+
+  document.querySelectorAll('a.sym-ext-link[data-symbol]').forEach(a => {
+    const sym = a.getAttribute('data-symbol');
+    a.href = activeExtLink(sym);
+    a.title = activeExtTitle(sym);
+    a.classList.toggle('is-tc', chartPlatform === 'tc');
+  });
+
+  const tvBtn = document.getElementById('modal-external-link');
+  const tcBtn = document.getElementById('modal-tc-link');
+  if (tvBtn) tvBtn.classList.toggle('active-ext', chartPlatform === 'tv');
+  if (tcBtn) tcBtn.classList.toggle('active-ext', chartPlatform === 'tc');
+}
+
+function setChartPlatform(platform) {
+  chartPlatform = platform === 'tc' ? 'tc' : 'tv';
+  localStorage.setItem('pinaka_chart_platform', chartPlatform);
+  syncPlatformUI();
+
+  const overlay = document.getElementById('chart-modal-overlay');
+  if (overlay && overlay.classList.contains('active') && currentModalSymbol) {
+    renderModalChartView(currentModalSymbol);
+  }
+}
+
+syncPlatformUI();
+document.addEventListener('DOMContentLoaded', syncPlatformUI);
+
 function symCell(symbol) {
   const conf = currentConfluence[symbol];
   let badgeHtml = '';
@@ -1661,10 +1789,10 @@ function symCell(symbol) {
   }
 
   return `<div class="sym-cell-wrap">
-    <button class="sym-btn-open" onclick="openChartModal('${symbol}')" title="View interactive chart inside PINAKA">
+    <button class="sym-btn-open" onclick="openChartModal('${symbol}')" title="View interactive chart (${chartPlatform === 'tc' ? 'TradingCharts' : 'TradingView / PINAKA'})">
       ${symbol}
     </button>
-    <a class="sym-ext-link" href="${tvLink(symbol)}" target="_blank" rel="noopener" title="Open ${symbol} chart in new tab">
+    <a class="sym-ext-link ${chartPlatform === 'tc' ? 'is-tc' : ''}" data-symbol="${symbol}" href="${activeExtLink(symbol)}" target="_blank" rel="noopener" title="${activeExtTitle(symbol)}">
       <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
         <path d="M2 2h8v8M10 2 2 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
@@ -2288,15 +2416,79 @@ function openChartModal(symbol) {
   if (extLink) {
     extLink.href = tvLink(symbol);
   }
+  const tcModalLink = document.getElementById('modal-tc-link');
+  if (tcModalLink) {
+    tcModalLink.href = tcLink(symbol);
+  }
 
-  // Sync active timeframe buttons
+  // Sync active timeframe buttons & platform toggles
   document.querySelectorAll('.modal-tf-btn').forEach(btn => {
     btn.classList.toggle('active', btn.getAttribute('data-tf') === currentChartInterval);
   });
+  syncPlatformUI();
 
   overlay.classList.add('active');
   document.body.style.overflow = 'hidden';
 
+  renderModalChartView(symbol);
+}
+
+function renderModalChartView(symbol) {
+  const mainEl = document.getElementById('tv_chart_main');
+  const rsiEl = document.getElementById('tv_chart_rsi');
+  const legendEl = document.getElementById('modal-legend-wrap');
+  const tfGroup = document.querySelector('.modal-tf-group');
+  const priceWrap = document.getElementById('modal-price-wrap');
+  const tooltipEl = document.getElementById('chart-ohlc-tooltip');
+  const loadingOverlay = document.getElementById('chart-loading-overlay');
+  const loadingMsg = document.getElementById('chart-loading-msg');
+  const tcIframe = document.getElementById('tc_chart_iframe');
+
+  if (tcLoadTimer) {
+    clearTimeout(tcLoadTimer);
+    tcLoadTimer = null;
+  }
+
+  if (chartPlatform === 'tc') {
+    destroyCharts();
+    if (mainEl) mainEl.style.display = 'none';
+    if (rsiEl) rsiEl.style.display = 'none';
+    if (legendEl) legendEl.style.display = 'none';
+    if (tfGroup) tfGroup.style.display = 'none';
+    if (priceWrap) priceWrap.style.display = 'none';
+    if (tooltipEl) tooltipEl.style.display = 'none';
+
+    if (tcIframe) {
+      tcIframe.style.display = 'block';
+      if (loadingOverlay) {
+        loadingOverlay.style.display = 'flex';
+        if (loadingMsg) loadingMsg.textContent = `Loading ${symbol} on Dhan TradingCharts...`;
+      }
+      tcIframe.onload = () => {
+        if (tcLoadTimer) { clearTimeout(tcLoadTimer); tcLoadTimer = null; }
+        if (loadingOverlay) loadingOverlay.style.display = 'none';
+      };
+      tcLoadTimer = setTimeout(() => {
+        if (loadingOverlay) loadingOverlay.style.display = 'none';
+      }, 6000);
+      tcIframe.src = tcLink(symbol);
+    }
+    return;
+  }
+
+  // TradingView / PINAKA Lightweight Charts mode
+  if (tcIframe) {
+    tcIframe.onload = null;
+    tcIframe.style.display = 'none';
+    if (tcIframe.src && tcIframe.src !== 'about:blank') {
+      tcIframe.src = 'about:blank';
+    }
+  }
+  if (mainEl) mainEl.style.display = 'block';
+  if (rsiEl) rsiEl.style.display = 'block';
+  if (legendEl) legendEl.style.display = '';
+  if (tfGroup) tfGroup.style.display = '';
+  if (priceWrap) priceWrap.style.display = '';
   renderStockChart(symbol, currentChartInterval);
 }
 
@@ -2304,6 +2496,16 @@ function closeChartModal() {
   const overlay = document.getElementById('chart-modal-overlay');
   if (overlay) {
     overlay.classList.remove('active');
+  }
+  if (tcLoadTimer) {
+    clearTimeout(tcLoadTimer);
+    tcLoadTimer = null;
+  }
+  const tcIframe = document.getElementById('tc_chart_iframe');
+  if (tcIframe) {
+    tcIframe.onload = null;
+    tcIframe.style.display = 'none';
+    tcIframe.src = 'about:blank';
   }
   document.body.style.overflow = '';
   destroyCharts();
@@ -2645,6 +2847,10 @@ document.addEventListener('keydown', (e) => {
         <span class="legend-item legend-rsi">● RSI 14: <b id="leg-rsi">—</b></span>
       </div>
       <div class="modal-actions-wrap">
+        <div class="platform-switch" title="Switch in-screen view and open link platform">
+          <button type="button" class="plat-btn plat-btn-tv active" onclick="setChartPlatform('tv')">TradingView</button>
+          <button type="button" class="plat-btn plat-btn-tc" onclick="setChartPlatform('tc')">TradingCharts</button>
+        </div>
         <div class="modal-tf-group">
           <button class="modal-tf-btn active" data-tf="D" onclick="setChartInterval('D', this)" title="Daily Candles & Indicators">Daily</button>
           <button class="modal-tf-btn" data-tf="W" onclick="setChartInterval('W', this)" title="Weekly Candles & Indicators">Weekly</button>
@@ -2654,6 +2860,9 @@ document.addEventListener('keydown', (e) => {
           <button class="modal-icon-btn" onclick="prevModalStock()" title="Previous Stock (Left Arrow ◀)">◀</button>
           <button class="modal-icon-btn" onclick="nextModalStock()" title="Next Stock (Right Arrow ▶)">▶</button>
         </div>
+        <a id="modal-tc-link" href="#" target="_blank" rel="noopener" class="modal-ext-btn modal-tc-btn" title="Open chart on Dhan TradingCharts (tradingcharts.co)">
+          TradingCharts ↗
+        </a>
         <a id="modal-external-link" href="#" target="_blank" rel="noopener" class="modal-ext-btn" title="Open full chart on official TradingView website">
           Open TV ↗
         </a>
@@ -2668,6 +2877,7 @@ document.addEventListener('keydown', (e) => {
       <div id="chart-ohlc-tooltip" class="chart-ohlc-tooltip"></div>
       <div id="tv_chart_main" class="tv-chart-main"></div>
       <div id="tv_chart_rsi" class="tv-chart-rsi"></div>
+      <iframe id="tc_chart_iframe" class="tc-chart-iframe" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
   </div>
 </div>
