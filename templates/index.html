@@ -1223,6 +1223,21 @@
   .setup-ema { background: var(--accent-glow); color: var(--accent); border: 1px solid rgba(59, 130, 246, 0.3); }
   .setup-sma { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
 
+  .atr-pill {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 4px;
+    display: inline-block;
+    cursor: help;
+  }
+
+  .atr-low { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+  .atr-mid { background: rgba(148, 163, 184, 0.1); color: var(--sub); border: 1px solid var(--border-light); }
+  .atr-high { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+  .legend-atr { color: #38bdf8; }
+
   /* Sector tag in tables */
   .sector-tag {
     font-size: 11px;
@@ -1852,6 +1867,19 @@ function relVolCell(val) {
   </div>`;
 }
 
+/* ATR 14 volatility pill with 1.5x ATR stop-loss tooltip */
+function atrCell(atrVal, atrPct, price) {
+  if (atrPct === undefined || atrPct === null || isNaN(atrPct)) return '<span class="header-meta">—</span>';
+  const pct = parseFloat(atrPct);
+  const cls = pct < 2.5 ? 'atr-low' : (pct > 4.5 ? 'atr-high' : 'atr-mid');
+  let tip = `Daily ATR 14: ${pct.toFixed(2)}%`;
+  if (atrVal !== undefined && atrVal !== null && !isNaN(atrVal)) {
+    const stopTxt = (price && !isNaN(price)) ? ` | 1.5x ATR Stop: ₹${(price - 1.5 * atrVal).toFixed(2)}` : '';
+    tip = `Daily ATR 14: ₹${Number(atrVal).toFixed(2)} (${pct.toFixed(2)}%)${stopTxt}`;
+  }
+  return `<span class="atr-pill ${cls}" title="${tip}">${pct.toFixed(1)}%</span>`;
+}
+
 // ─── Column Definitions & Sorting ──────────────────────────────────────────────
 const COLUMNS_DEF = {
   'high-conviction': [
@@ -1867,6 +1895,7 @@ const COLUMNS_DEF = {
     { label: 'Sector',          key: 'sector',     render: r => sectorCell(r.sector) },
     { label: 'Price (₹)',       key: 'price',      render: r => `<span class="price-val">₹${r.price.toLocaleString('en-IN')}</span>` },
     { label: 'RSI 14',          key: 'rsi',        render: r => rsiCell(r.rsi) },
+    { label: 'ATR %',           key: 'atr_pct',    render: r => atrCell(r.atr, r.atr_pct, r.price) },
     { label: 'Price Change',    key: 'chg',        render: r => chgCell(r.chg) },
     { label: 'Mkt Cap (₹B)',    key: 'mkt_cap',    render: r => `₹${r.mkt_cap}B` },
   ],
@@ -1876,6 +1905,7 @@ const COLUMNS_DEF = {
     { label: 'Date',          key: 'date',     render: r => `<span class="header-meta">${r.date || '—'}</span>` },
     { label: 'Price (₹)',     key: 'price',    render: r => `<span class="price-val">₹${r.price.toLocaleString('en-IN')}</span>` },
     { label: 'RSI 14',        key: 'rsi',      render: r => rsiCell(r.rsi) },
+    { label: 'ATR %',         key: 'atr_pct',  render: r => atrCell(r.atr, r.atr_pct, r.price) },
     { label: 'Rel Vol',       key: 'rel_vol',  render: r => relVolCell(r.rel_vol) },
     { label: 'Price Chg',     key: 'chg_open', render: r => chgCell(r.chg_open) },
     { label: 'Mkt Cap (₹B)',  key: 'mkt_cap',  render: r => `₹${r.mkt_cap}B` },
@@ -1886,6 +1916,7 @@ const COLUMNS_DEF = {
     { label: 'Date',           key: 'date',       render: r => `<span class="header-meta">${r.date || '—'}</span>` },
     { label: 'Price (₹)',      key: 'price',      render: r => `<span class="price-val">₹${r.price.toLocaleString('en-IN')}</span>` },
     { label: 'Weekly RSI 14',  key: 'rsi_w',      render: r => rsiCell(r.rsi_w) },
+    { label: 'ATR %',          key: 'atr_pct',    render: r => atrCell(r.atr, r.atr_pct, r.price) },
     { label: 'Weekly Chg',     key: 'chg_open_w', render: r => chgCell(r.chg_open_w) },
     { label: 'Mkt Cap (₹B)',   key: 'mkt_cap',    render: r => `₹${r.mkt_cap}B` },
   ],
@@ -1895,6 +1926,7 @@ const COLUMNS_DEF = {
     { label: 'Date',          key: 'date',     render: r => `<span class="header-meta">${r.date || '—'}</span>` },
     { label: 'Price (₹)',     key: 'price',    render: r => `<span class="price-val">₹${r.price.toLocaleString('en-IN')}</span>` },
     { label: 'RSI 14',        key: 'rsi',      render: r => rsiCell(r.rsi) },
+    { label: 'ATR %',         key: 'atr_pct',  render: r => atrCell(r.atr, r.atr_pct, r.price) },
     { label: 'Day Chg',       key: 'chg_open', render: r => chgCell(r.chg_open) },
     { label: 'Vol Chg',       key: 'vol_chg',  render: r => chgCell(r.vol_chg) },
     { label: '52W High',      key: 'high_52w', render: r => `₹${r.high_52w.toLocaleString('en-IN')}` },
@@ -1906,6 +1938,7 @@ const COLUMNS_DEF = {
     { label: 'Date',          key: 'date',       render: r => `<span class="header-meta">${r.date || '—'}</span>` },
     { label: 'Price (₹)',     key: 'price',      render: r => `<span class="price-val">₹${r.price.toLocaleString('en-IN')}</span>` },
     { label: 'Weekly RSI 14', key: 'rsi_w',      render: r => rsiCell(r.rsi_w) },
+    { label: 'ATR %',         key: 'atr_pct',    render: r => atrCell(r.atr, r.atr_pct, r.price) },
     { label: 'Weekly Chg',    key: 'chg_open_w', render: r => chgCell(r.chg_open_w) },
     { label: '52W High',      key: 'high_52w',   render: r => `₹${r.high_52w.toLocaleString('en-IN')}` },
     { label: 'Mkt Cap (₹B)',  key: 'mkt_cap',    render: r => `₹${r.mkt_cap}B` },
@@ -1919,6 +1952,7 @@ const COLUMNS_DEF = {
     { label: 'Support (₹)',   key: 'support_lvl', render: r => `<span class="header-meta">₹${r.support_lvl.toLocaleString('en-IN')}</span>` },
     { label: 'Stop Risk',     key: 'stop_risk',   render: r => `<span class="chip-rsi-neutral">${r.stop_risk}%</span>` },
     { label: 'RSI 14',        key: 'rsi',         render: r => rsiCell(r.rsi) },
+    { label: 'ATR %',         key: 'atr_pct',     render: r => atrCell(r.atr, r.atr_pct, r.price) },
     { label: 'Rel Vol',       key: 'rel_vol',     render: r => relVolCell(r.rel_vol) },
     { label: 'Day Chg',       key: 'chg_open',    render: r => chgCell(r.chg_open) },
     { label: 'Mkt Cap (₹B)',  key: 'mkt_cap',     render: r => `₹${r.mkt_cap}B` },
@@ -1981,6 +2015,8 @@ function computeConfluence() {
           sector: item.sector || 'Diversified & Conglomerates',
           price: item.price,
           mkt_cap: item.mkt_cap,
+          atr: item.atr !== undefined ? item.atr : null,
+          atr_pct: item.atr_pct !== undefined ? item.atr_pct : null,
           rsi: item.rsi !== undefined ? item.rsi : (item.rsi_w !== undefined ? item.rsi_w : null),
           chg: item.chg_open !== undefined ? item.chg_open : (item.chg_open_w !== undefined ? item.chg_open_w : null)
         };
@@ -1989,6 +2025,8 @@ function computeConfluence() {
       currentConfluence[sym].ids.push(id);
       currentConfluence[sym].names.push(names[id]);
       if (item.sector) currentConfluence[sym].sector = item.sector;
+      if (currentConfluence[sym].atr === null && item.atr !== undefined) currentConfluence[sym].atr = item.atr;
+      if (currentConfluence[sym].atr_pct === null && item.atr_pct !== undefined) currentConfluence[sym].atr_pct = item.atr_pct;
     });
   });
 }
@@ -2005,6 +2043,8 @@ function computeHighConvictionList() {
         sector: item.sector,
         price: item.price,
         rsi: item.rsi,
+        atr: item.atr,
+        atr_pct: item.atr_pct,
         chg: item.chg,
         mkt_cap: item.mkt_cap
       });
@@ -2331,7 +2371,7 @@ function exportCSV(screenerId = 'all') {
     ? `PINAKA_Consolidated_All_5_Screeners_${dateStr}.csv`
     : `PINAKA_${targetScreeners[0].name.replace(/\s+/g, '_')}_${dateStr}.csv`;
 
-  let csv = 'Screener,Confluence Hits,Matching Screeners,Timeframe,Symbol,Sector,Date,Price (INR),RSI 14,Price Change (%),Volume Metric,52W High (INR),Market Cap (B INR),Setup Details,TradingView Link\n';
+  let csv = 'Screener,Confluence Hits,Matching Screeners,Timeframe,Symbol,Sector,Date,Price (INR),RSI 14,ATR 14 (INR),ATR (%),Price Change (%),Volume Metric,52W High (INR),Market Cap (B INR),Setup Details,TradingView Link\n';
 
   targetScreeners.forEach(s => {
     const rows = currentResults[s.id] || [];
@@ -2341,13 +2381,15 @@ function exportCSV(screenerId = 'all') {
       const confNames = conf ? conf.names.join(' | ') : s.name;
       const sector = r.sector || 'Diversified & Conglomerates';
       const rsi = r.rsi !== undefined ? r.rsi : (r.rsi_w !== undefined ? r.rsi_w : '');
+      const atrVal = r.atr !== undefined && r.atr !== null ? r.atr : '';
+      const atrPctVal = r.atr_pct !== undefined && r.atr_pct !== null ? `${r.atr_pct}%` : '';
       const chg = r.chg_open !== undefined ? `${r.chg_open > 0 ? '+' : ''}${r.chg_open}%` : (r.chg_open_w !== undefined ? `Weekly: ${r.chg_open_w > 0 ? '+' : ''}${r.chg_open_w}%` : '');
       const vol = r.rel_vol !== undefined ? `${r.rel_vol}x (Rel Vol)` : (r.vol_chg !== undefined ? `${r.vol_chg > 0 ? '+' : ''}${r.vol_chg}% (Vol Chg)` : '—');
       const high52 = r.high_52w !== undefined ? r.high_52w : '—';
       const setupInfo = r.setup_type ? `${r.setup_type} @ ${r.support_lvl} (Risk ${r.stop_risk}%)` : '—';
       const tvLink = `https://in.tradingview.com/chart/?symbol=NSE:${r.symbol}`;
 
-      csv += `"${s.name}","${confCount}","${confNames}","${s.timeframe}","${r.symbol}","${sector}","${r.date || ''}",${r.price},${rsi},"${chg}","${vol}",${high52},${r.mkt_cap},"${setupInfo}","${tvLink}"\n`;
+      csv += `"${s.name}","${confCount}","${confNames}","${s.timeframe}","${r.symbol}","${sector}","${r.date || ''}",${r.price},${rsi},${atrVal},"${atrPctVal}","${chg}","${vol}",${high52},${r.mkt_cap},"${setupInfo}","${tvLink}"\n`;
     });
   });
 
@@ -2626,6 +2668,7 @@ function drawLightweightChart(data) {
   const leg20 = document.getElementById('leg-sma20');
   const leg50 = document.getElementById('leg-sma50');
   const legRsi = document.getElementById('leg-rsi');
+  const legAtr = document.getElementById('leg-atr');
 
   const lastS10 = data.sma10 && data.sma10.length ? data.sma10[data.sma10.length - 1].value : null;
   const lastS20 = data.sma20 && data.sma20.length ? data.sma20[data.sma20.length - 1].value : null;
@@ -2636,6 +2679,14 @@ function drawLightweightChart(data) {
   if (leg20) leg20.textContent = lastS20 ? `₹${lastS20.toLocaleString('en-IN')}` : '—';
   if (leg50) leg50.textContent = lastS50 ? `₹${lastS50.toLocaleString('en-IN')}` : '—';
   if (legRsi) legRsi.textContent = lastRsi ? `${lastRsi.toFixed(1)}` : '—';
+  if (legAtr) {
+    if (data.last_atr !== undefined && data.last_atr !== null) {
+      const pctStr = data.last_atr_pct !== undefined && data.last_atr_pct !== null ? ` (${data.last_atr_pct.toFixed(1)}%)` : '';
+      legAtr.textContent = `₹${data.last_atr.toFixed(2)}${pctStr}`;
+    } else {
+      legAtr.textContent = '—';
+    }
+  }
 
   // Create Main Chart
   mainChart = LightweightCharts.createChart(mainContainer, {
@@ -2845,6 +2896,7 @@ document.addEventListener('keydown', (e) => {
         <span class="legend-item legend-sma20">● SMA 20: <b id="leg-sma20">—</b></span>
         <span class="legend-item legend-sma50">● SMA 50: <b id="leg-sma50">—</b></span>
         <span class="legend-item legend-rsi">● RSI 14: <b id="leg-rsi">—</b></span>
+        <span class="legend-item legend-atr">● ATR 14: <b id="leg-atr">—</b></span>
       </div>
       <div class="modal-actions-wrap">
         <div class="platform-switch" title="Switch in-screen view and open link platform">

@@ -95,6 +95,33 @@ def rsi(series, n=14):
     rs = avg_gain / avg_loss.replace(0, np.nan)
     return (100.0 - (100.0 / (1.0 + rs))).fillna(100.0)
 
+def atr(df_ohlc, n=14):
+    """Wilder's Average True Range (matches TradingView ATR(14))."""
+    high = df_ohlc["High"].astype(float)
+    low = df_ohlc["Low"].astype(float)
+    prev_close = df_ohlc["Close"].astype(float).shift(1)
+    tr = pd.concat([
+        (high - low),
+        (high - prev_close).abs(),
+        (low - prev_close).abs()
+    ], axis=1).max(axis=1)
+    out = pd.Series(np.nan, index=df_ohlc.index, dtype=float)
+    if len(tr) <= n:
+        return tr.rolling(n, min_periods=1).mean()
+    out.iloc[n] = tr.iloc[1:n+1].mean()
+    for i in range(n+1, len(tr)):
+        out.iloc[i] = (out.iloc[i-1] * (n - 1) + tr.iloc[i]) / n
+    return out
+
+def extract_atr_fields(row):
+    """Return rounded daily (atr, atr_pct) dict from a computed indicator row."""
+    atr_v = row.get("ATR14")
+    pct_v = row.get("ATR_Pct")
+    return {
+        "atr": round(float(atr_v), 2) if pd.notna(atr_v) and np.isfinite(atr_v) else None,
+        "atr_pct": round(float(pct_v), 2) if pd.notna(pct_v) and np.isfinite(pct_v) else None,
+    }
+
 def compute_indicators(df_daily):
     df = df_daily.copy()
     if isinstance(df.columns, pd.MultiIndex):
@@ -109,6 +136,8 @@ def compute_indicators(df_daily):
     df["EMA10"]     = ema(c, 10)
     df["EMA20"]     = ema(c, 20)
     df["RSI14"]     = rsi(c, 14)
+    df["ATR14"]     = atr(df, 14)
+    df["ATR_Pct"]   = (df["ATR14"] / c.replace(0, np.nan)) * 100
     # df["52W_High"]  = h.rolling(252, min_periods=1).max()
     df["52W_High"] = h.rolling("365D").max()
     # df["Avg_Vol10"] = v.rolling(10, min_periods=1).mean()
@@ -130,6 +159,8 @@ def compute_indicators(df_daily):
     weekly["EMA10_W"]  = ema(wc, 10)
     weekly["EMA20_W"]  = ema(wc, 20)
     weekly["RSI14_W"]  = rsi(wc, 14)
+    weekly["ATR14_W"]  = atr(weekly, 14)
+    weekly["ATR_Pct_W"] = (weekly["ATR14_W"] / wc.replace(0, np.nan)) * 100
     weekly["Chg_Open_W"] = ((wc - weekly["Open"]) / weekly["Open"]) * 100
     weekly["Chg_Pct_W"]  = wc.pct_change() * 100
 
@@ -279,7 +310,8 @@ def screener_1(sym, daily, weekly, mcap):
             return {"symbol": sym.replace(".NS",""), "price": round(d["Close"],2),
                     "rsi": round(d["RSI14"],1), "rel_vol": round(rel_vol,2),
                     "chg_open": round(chg_val,2), "mkt_cap": round(mcap,1),
-                    "sector": get_sector(sym), "date": date_str}
+                    "sector": get_sector(sym), "date": date_str,
+                    **extract_atr_fields(d)}
     except: pass
 
 def screener_2(sym, daily, weekly, mcap):
@@ -294,7 +326,8 @@ def screener_2(sym, daily, weekly, mcap):
             weekly_chg = w["Chg_Pct_W"] if pd.notna(w.get("Chg_Pct_W")) else w["Chg_Open_W"]
             return {"symbol": sym.replace(".NS",""), "price": round(d["Close"],2),
                     "rsi_w": round(w["RSI14_W"],1), "chg_open_w": round(weekly_chg,2),
-                    "mkt_cap": round(mcap,1), "sector": get_sector(sym), "date": date_str}
+                    "mkt_cap": round(mcap,1), "sector": get_sector(sym), "date": date_str,
+                    **extract_atr_fields(d)}
     except: pass
 
 def screener_3(sym, daily, weekly, mcap):
@@ -311,7 +344,8 @@ def screener_3(sym, daily, weekly, mcap):
             return {"symbol": sym.replace(".NS",""), "price": round(d["Close"],2),
                     "rsi": round(d["RSI14"],1), "chg_open": round(chg_val,2),
                     "vol_chg": round(d["Vol_Chg"],1), "high_52w": round(d["52W_High"],2),
-                    "mkt_cap": round(mcap,1), "sector": get_sector(sym), "date": date_str}
+                    "mkt_cap": round(mcap,1), "sector": get_sector(sym), "date": date_str,
+                    **extract_atr_fields(d)}
     except: pass
 
 def screener_4(sym, daily, weekly, mcap):
@@ -328,7 +362,8 @@ def screener_4(sym, daily, weekly, mcap):
             return {"symbol": sym.replace(".NS",""), "price": round(d["Close"],2),
                     "rsi_w": round(w["RSI14_W"],1), "chg_open_w": round(weekly_chg,2),
                     "high_52w": round(d["52W_High"],2), "mkt_cap": round(mcap,1),
-                    "sector": get_sector(sym), "date": date_str}
+                    "sector": get_sector(sym), "date": date_str,
+                    **extract_atr_fields(d)}
     except: pass
 
 def screener_5(sym, daily, weekly, mcap):
@@ -405,7 +440,8 @@ def screener_5(sym, daily, weekly, mcap):
             "stop_risk": round(stop_risk, 1),
             "mkt_cap": round(mcap, 1),
             "sector": get_sector(sym),
-            "date": date_str
+            "date": date_str,
+            **extract_atr_fields(d)
         }
     except: pass
 
@@ -615,7 +651,7 @@ def get_stock_chart_payload(clean_sym, timeframe="D"):
 
     if timeframe == "W":
         target_df = weekly
-        s10_col, s20_col, s50_col, rsi_col = "SMA10_W", "SMA20_W", "SMA50_W", "RSI14_W"
+        s10_col, s20_col, s50_col, rsi_col, atr_col, atr_pct_col = "SMA10_W", "SMA20_W", "SMA50_W", "RSI14_W", "ATR14_W", "ATR_Pct_W"
     elif timeframe == "M":
         target_df = df_sym[["Open","High","Low","Close","Volume"]].resample("ME").agg(
             {"Open":"first","High":"max","Low":"min","Close":"last","Volume":"sum"}
@@ -639,10 +675,12 @@ def get_stock_chart_payload(clean_sym, timeframe="D"):
                 avg_gain.iloc[i] = (avg_gain.iloc[i-1] * 13 + gain.iloc[i]) / 14
                 avg_loss.iloc[i] = (avg_loss.iloc[i-1] * 13 + loss.iloc[i]) / 14
         target_df["RSI14"] = (100 - (100 / (1 + avg_gain / avg_loss.replace(0, float("nan"))))).fillna(100.0)
-        s10_col, s20_col, s50_col, rsi_col = "SMA10", "SMA20", "SMA50", "RSI14"
+        target_df["ATR14"] = atr(target_df, 14)
+        target_df["ATR_Pct"] = (target_df["ATR14"] / target_df["Close"].replace(0, np.nan)) * 100
+        s10_col, s20_col, s50_col, rsi_col, atr_col, atr_pct_col = "SMA10", "SMA20", "SMA50", "RSI14", "ATR14", "ATR_Pct"
     else:
         target_df = daily
-        s10_col, s20_col, s50_col, rsi_col = "SMA10", "SMA20", "SMA50", "RSI14"
+        s10_col, s20_col, s50_col, rsi_col, atr_col, atr_pct_col = "SMA10", "SMA20", "SMA50", "RSI14", "ATR14", "ATR_Pct"
 
     candles = []
     volumes = []
@@ -677,6 +715,9 @@ def get_stock_chart_payload(clean_sym, timeframe="D"):
     last_close = last_candle.get("close", 0)
     prev_close = candles[-2]["close"] if len(candles) > 1 else last_close
     chg_pct = round(((last_close - prev_close) / prev_close) * 100, 2) if prev_close else 0.0
+    last_row = target_df.iloc[-1] if not target_df.empty else None
+    last_atr = round(float(last_row[atr_col]), 2) if last_row is not None and pd.notna(last_row.get(atr_col)) else None
+    last_atr_pct = round(float(last_row[atr_pct_col]), 2) if last_row is not None and pd.notna(last_row.get(atr_pct_col)) else None
 
     payload = {
         "symbol": clean_sym,
@@ -685,6 +726,8 @@ def get_stock_chart_payload(clean_sym, timeframe="D"):
         "last_price": last_close,
         "chg_pct": chg_pct,
         "last_rsi": rsi_data[-1]["value"] if rsi_data else None,
+        "last_atr": last_atr,
+        "last_atr_pct": last_atr_pct,
         "candles": candles,
         "volumes": volumes,
         "sma10": s10,
