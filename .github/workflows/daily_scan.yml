@@ -1,0 +1,83 @@
+name: Scheduled EOD Screener Scan
+
+on:
+  schedule:
+    # Mon-Fri 4:15 PM IST (10:45 UTC) — post-close Yahoo EOD scan
+    - cron: "45 10 * * 1-5"
+    # Mon-Fri 6:15 PM IST (12:45 UTC) — post-Bhavcopy scan + safe mcap_cache check
+    - cron: "45 12 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      refresh_mcap:
+        description: "Check NSE PR report and update mcap_cache.json if symbols/shares changed"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run PINAKA EOD scan
+        run: |
+          if [ "${{ github.event.schedule }}" = "45 12 * * 1-5" ] || [ "${{ github.event.inputs.refresh_mcap }}" = "true" ]; then
+            echo "Running EOD scan with --refresh-mcap"
+            python run_scheduled_scan.py --refresh-mcap
+          else
+            echo "Running EOD scan"
+            python run_scheduled_scan.py
+          fi
+
+      - name: Commit & push updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          CHANGED=0
+          MCAP_CHANGED=0
+          if [ -f latest_results.json ] && ! git diff --quiet -- latest_results.json; then
+            git add latest_results.json
+            CHANGED=1
+          elif [ -f latest_results.json ] && [ -n "$(git ls-files --others --exclude-standard -- latest_results.json)" ]; then
+            git add latest_results.json
+            CHANGED=1
+          fi
+
+          if [ -f mcap_cache.json ] && ! git diff --quiet -- mcap_cache.json; then
+            git add mcap_cache.json
+            CHANGED=1
+            MCAP_CHANGED=1
+          fi
+
+          if [ "$CHANGED" -eq 0 ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          if [ "$MCAP_CHANGED" -eq 1 ]; then
+            git commit -m "chore(data): scheduled EOD scan results and mcap_cache update"
+          else
+            git commit -m "chore(data): scheduled EOD scan results"
+          fi
+          git push

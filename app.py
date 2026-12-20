@@ -449,7 +449,31 @@ def screener_5(sym, daily, weekly, mcap):
 
 scan_lock = threading.Lock()
 current_scan_id = 0
-progress_data = {
+LATEST_RESULTS_FILE = os.path.join(os.path.dirname(__file__), "latest_results.json")
+
+def load_precomputed_results():
+    """Load precomputed EOD results from latest_results.json if available."""
+    if not os.path.exists(LATEST_RESULTS_FILE):
+        return None
+    try:
+        with open(LATEST_RESULTS_FILE, "r", encoding="utf-8") as f:
+            payload = json.load(f)
+        res = payload.get("results")
+        if payload.get("status") == "done" and isinstance(res, dict) and all(k in res for k in ("s1", "s2", "s3", "s4", "s5")):
+            return {
+                "status": "done",
+                "done": payload.get("done", 0),
+                "total": payload.get("total", 0),
+                "message": payload.get("message", "Loaded scheduled EOD scan."),
+                "elapsed": payload.get("elapsed", 0.0),
+                "last_updated": time.time(),
+                "results": res
+            }
+    except Exception as e:
+        print(f"Warning: Failed to load {LATEST_RESULTS_FILE}: {e}")
+    return None
+
+progress_data = load_precomputed_results() or {
     "status": "idle",
     "done": 0,
     "total": 0,
