@@ -1132,6 +1132,21 @@
     border: 1px solid rgba(59, 130, 246, 0.3);
   }
 
+  .setup-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .setup-bo { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+  .setup-both { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
+  .setup-ema { background: var(--accent-glow); color: var(--accent); border: 1px solid rgba(59, 130, 246, 0.3); }
+  .setup-sma { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+
   /* Sector tag in tables */
   .sector-tag {
     font-size: 11px;
@@ -1312,7 +1327,7 @@
     <div class="hero-left">
       <h1>
         NSE High-Conviction Screener
-        <span class="hero-tag">4 CORE STRATEGIES</span>
+        <span class="hero-tag">5 CORE STRATEGIES</span>
       </h1>
       <p>Institutional-grade technical scanning across 1,600+ NSE stocks. Stocks hitting multiple strategies trigger the High Conviction radar.</p>
     </div>
@@ -1387,6 +1402,14 @@
       <div class="stat-value" id="stat-s4">0</div>
       <div class="stat-sub">Weekly surge &gt; 2%, EMA trend</div>
     </div>
+    <div class="stat-card" onclick="selectTab('s5')">
+      <div class="stat-header">
+        <span class="stat-label">Retest Bounce</span>
+        <span class="stat-icon">🔄</span>
+      </div>
+      <div class="stat-value" id="stat-s5">0</div>
+      <div class="stat-sub">Pullback retest + green candle</div>
+    </div>
   </div>
 
   <!-- Interactive Sector Momentum Bar -->
@@ -1420,6 +1443,9 @@
     <div class="tab" id="tab-btn-s4" onclick="selectTab('s4')">
       MT Investing <span class="tab-badge" id="badge-s4">0</span>
     </div>
+    <div class="tab" id="tab-btn-s5" onclick="selectTab('s5')">
+      Retest Bounce <span class="tab-badge" id="badge-s5">0</span>
+    </div>
   </div>
 
   <!-- High Conviction Panel -->
@@ -1427,11 +1453,11 @@
     <div class="panel-toolbar">
       <div class="filter-pills">
         <span class="pill" style="border-color:var(--gold-border); color:var(--gold);">⚡ Multi-Screener Confluence &ge; 2 Hits</span>
-        <span class="pill">Sorted by Match Count (4/4 &rarr; 3/4 &rarr; 2/4)</span>
-        <span class="pill">All 4 Technical Models Cross-Referenced</span>
+        <span class="pill">Sorted by Match Count (5/5 &rarr; 4/5 &rarr; 3/5 &rarr; 2/5)</span>
+        <span class="pill">All 5 Technical Models Cross-Referenced</span>
       </div>
       <div class="toolbar-actions">
-        <button class="btn-export" onclick="exportCSV('all')" title="Export results from all 4 screeners into one consolidated CSV with Sector and Confluence data">
+        <button class="btn-export" onclick="exportCSV('all')" title="Export results from all 5 screeners into one consolidated CSV with Sector and Confluence data">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Download Consolidated CSV (All)
         </button>
@@ -1529,6 +1555,26 @@
     <div id="table-s4"><div class="empty-state"><div class="empty-icon">🏦</div><h3>No scan run yet</h3><p>Hit Run Screeners to find medium-term trend setups.</p></div></div>
   </div>
 
+  <!-- Screener 5: Retest Bounce -->
+  <div class="panel" id="panel-s5">
+    <div class="panel-toolbar">
+      <div class="filter-pills">
+        <span class="pill">Close &gt; SMA 50 &amp; EMA 10 &gt; EMA 20</span>
+        <span class="pill">Mkt Cap &ge; ₹20B</span>
+        <span class="pill">Retest: Breakout Level or EMA20/SMA20</span>
+        <span class="pill">Strong Green Candle (Upper 40% Range)</span>
+        <span class="pill">RSI 14: 48–70</span>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn-export" onclick="exportCSV('s5')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export Retest Bounce
+        </button>
+      </div>
+    </div>
+    <div id="table-s5"><div class="empty-state"><div class="empty-icon">🔄</div><h3>No scan run yet</h3><p>Hit Run Screeners to find post-retest green candle bounce setups.</p></div></div>
+  </div>
+
 </main>
 
 <!-- Transient Toast Notification -->
@@ -1609,9 +1655,9 @@ function symCell(symbol) {
   const conf = currentConfluence[symbol];
   let badgeHtml = '';
   if (conf && conf.count >= 2) {
-    const cls = conf.count === 4 ? 'conf-4' : (conf.count === 3 ? 'conf-3' : 'conf-2');
-    const icon = conf.count === 4 ? '⚡' : (conf.count === 3 ? '🔥' : '✨');
-    badgeHtml = `<span class="mini-conf-tag ${cls}" title="Matched ${conf.count}/4 screeners: ${conf.names.join(', ')}" onclick="selectTab('high-conviction')">${icon} ${conf.count}/4</span>`;
+    const cls = conf.count >= 4 ? 'conf-4' : (conf.count === 3 ? 'conf-3' : 'conf-2');
+    const icon = conf.count >= 4 ? '⚡' : (conf.count === 3 ? '🔥' : '✨');
+    badgeHtml = `<span class="mini-conf-tag ${cls}" title="Matched ${conf.count}/5 screeners: ${conf.names.join(', ')}" onclick="selectTab('high-conviction')">${icon} ${conf.count}/5</span>`;
   }
 
   return `<div class="sym-cell-wrap">
@@ -1631,6 +1677,14 @@ function symCell(symbol) {
     </button>
     ${badgeHtml}
   </div>`;
+}
+
+function setupCell(setupType) {
+  const s = setupType || 'Retest';
+  const cls = s === 'Breakout + MA' ? 'setup-both'
+    : (s === 'Breakout Retest' ? 'setup-bo'
+    : (s === 'EMA20 Bounce' ? 'setup-ema' : 'setup-sma'));
+  return `<span class="setup-pill ${cls}">${s}</span>`;
 }
 
 function sectorCell(sector) {
@@ -1675,10 +1729,10 @@ const COLUMNS_DEF = {
   'high-conviction': [
     { label: 'Symbol',          key: 'symbol',     render: r => symCell(r.symbol) },
     { label: 'Confluence Hits', key: 'conf_count', render: r => {
-      const cls = r.conf_count === 4 ? 'conf-4' : (r.conf_count === 3 ? 'conf-3' : 'conf-2');
-      const icon = r.conf_count === 4 ? '⚡' : (r.conf_count === 3 ? '🔥' : '✨');
+      const cls = r.conf_count >= 4 ? 'conf-4' : (r.conf_count === 3 ? 'conf-3' : 'conf-2');
+      const icon = r.conf_count >= 4 ? '⚡' : (r.conf_count === 3 ? '🔥' : '✨');
       return `<div style="display:flex; flex-direction:column; gap:4px;">
-        <span class="mini-conf-tag ${cls}" style="font-size:11px; padding:2px 8px; width:fit-content;">${icon} ${r.conf_count}/4 Hits</span>
+        <span class="mini-conf-tag ${cls}" style="font-size:11px; padding:2px 8px; width:fit-content;">${icon} ${r.conf_count}/5 Hits</span>
         <div class="conf-screeners-wrap">${r.conf_names.map(n => `<span class="conf-screener-chip">${n}</span>`).join('')}</div>
       </div>`;
     }},
@@ -1727,6 +1781,19 @@ const COLUMNS_DEF = {
     { label: 'Weekly Chg',    key: 'chg_open_w', render: r => chgCell(r.chg_open_w) },
     { label: '52W High',      key: 'high_52w',   render: r => `₹${r.high_52w.toLocaleString('en-IN')}` },
     { label: 'Mkt Cap (₹B)',  key: 'mkt_cap',    render: r => `₹${r.mkt_cap}B` },
+  ],
+  s5: [
+    { label: 'Symbol',        key: 'symbol',      render: r => symCell(r.symbol) },
+    { label: 'Setup Type',    key: 'setup_type',  render: r => setupCell(r.setup_type) },
+    { label: 'Sector',        key: 'sector',      render: r => sectorCell(r.sector) },
+    { label: 'Date',          key: 'date',        render: r => `<span class="header-meta">${r.date || '—'}</span>` },
+    { label: 'Price (₹)',     key: 'price',       render: r => `<span class="price-val">₹${r.price.toLocaleString('en-IN')}</span>` },
+    { label: 'Support (₹)',   key: 'support_lvl', render: r => `<span class="header-meta">₹${r.support_lvl.toLocaleString('en-IN')}</span>` },
+    { label: 'Stop Risk',     key: 'stop_risk',   render: r => `<span class="chip-rsi-neutral">${r.stop_risk}%</span>` },
+    { label: 'RSI 14',        key: 'rsi',         render: r => rsiCell(r.rsi) },
+    { label: 'Rel Vol',       key: 'rel_vol',     render: r => relVolCell(r.rel_vol) },
+    { label: 'Day Chg',       key: 'chg_open',    render: r => chgCell(r.chg_open) },
+    { label: 'Mkt Cap (₹B)',  key: 'mkt_cap',     render: r => `₹${r.mkt_cap}B` },
   ]
 };
 
@@ -1735,7 +1802,8 @@ const sortState = {
   s1: { key: 'mkt_cap', dir: 'desc' },
   s2: { key: 'mkt_cap', dir: 'desc' },
   s3: { key: 'mkt_cap', dir: 'desc' },
-  s4: { key: 'mkt_cap', dir: 'desc' }
+  s4: { key: 'mkt_cap', dir: 'desc' },
+  s5: { key: 'mkt_cap', dir: 'desc' }
 };
 
 function handleSort(panelId, colKey) {
@@ -1744,7 +1812,7 @@ function handleSort(panelId, colKey) {
     sort.dir = sort.dir === 'asc' ? 'desc' : 'asc';
   } else {
     sort.key = colKey;
-    sort.dir = (colKey === 'symbol' || colKey === 'sector' || colKey === 'date') ? 'asc' : 'desc';
+    sort.dir = (colKey === 'symbol' || colKey === 'sector' || colKey === 'date' || colKey === 'setup_type') ? 'asc' : 'desc';
   }
 
   const rows = getPanelRows(panelId);
@@ -1768,10 +1836,11 @@ function computeConfluence() {
     s1: 'Breakout Daily',
     s2: 'Breakout Weekly',
     s3: 'Trading Scanner',
-    s4: 'MT Investing'
+    s4: 'MT Investing',
+    s5: 'Retest Bounce'
   };
 
-  ['s1', 's2', 's3', 's4'].forEach(id => {
+  ['s1', 's2', 's3', 's4', 's5'].forEach(id => {
     const list = currentResults[id] || [];
     list.forEach(item => {
       const sym = item.symbol;
@@ -1943,7 +2012,7 @@ function renderAllResults(data, isScanning = false) {
   document.getElementById('badge-hc').textContent = hcList.length;
   document.getElementById('stat-hc').textContent = hcList.length;
 
-  ['s1', 's2', 's3', 's4'].forEach(id => {
+  ['s1', 's2', 's3', 's4', 's5'].forEach(id => {
     const count = (data[id] || []).length;
     document.getElementById(`badge-${id}`).textContent = count;
     document.getElementById(`stat-${id}`).textContent = count;
@@ -1953,7 +2022,7 @@ function renderAllResults(data, isScanning = false) {
 
   // Render High Conviction and all screeners
   renderTable('high-conviction', hcList, COLUMNS_DEF['high-conviction'], isScanning);
-  ['s1', 's2', 's3', 's4'].forEach(id => {
+  ['s1', 's2', 's3', 's4', 's5'].forEach(id => {
     renderTable(id, data[id] || [], COLUMNS_DEF[id], isScanning);
   });
 
@@ -2111,7 +2180,8 @@ function exportCSV(screenerId = 'all') {
     { id: 's1', name: 'Breakout Daily', timeframe: 'Daily' },
     { id: 's2', name: 'Breakout Weekly', timeframe: 'Weekly' },
     { id: 's3', name: 'Trading Scanner', timeframe: 'Daily' },
-    { id: 's4', name: 'MT Investing', timeframe: 'Weekly' }
+    { id: 's4', name: 'MT Investing', timeframe: 'Weekly' },
+    { id: 's5', name: 'Retest Bounce', timeframe: 'Daily' }
   ];
 
   const targetScreeners = screenerId === 'all'
@@ -2130,25 +2200,26 @@ function exportCSV(screenerId = 'all') {
 
   const dateStr = formatDateForFile();
   const filename = screenerId === 'all'
-    ? `PINAKA_Consolidated_All_4_Screeners_${dateStr}.csv`
+    ? `PINAKA_Consolidated_All_5_Screeners_${dateStr}.csv`
     : `PINAKA_${targetScreeners[0].name.replace(/\s+/g, '_')}_${dateStr}.csv`;
 
-  let csv = 'Screener,Confluence Hits,Matching Screeners,Timeframe,Symbol,Sector,Date,Price (INR),RSI 14,Price Change (%),Volume Metric,52W High (INR),Market Cap (B INR),TradingView Link\n';
+  let csv = 'Screener,Confluence Hits,Matching Screeners,Timeframe,Symbol,Sector,Date,Price (INR),RSI 14,Price Change (%),Volume Metric,52W High (INR),Market Cap (B INR),Setup Details,TradingView Link\n';
 
   targetScreeners.forEach(s => {
     const rows = currentResults[s.id] || [];
     rows.forEach(r => {
       const conf = currentConfluence[r.symbol];
-      const confCount = conf ? `${conf.count}/4` : '1/4';
+      const confCount = conf ? `${conf.count}/5` : '1/5';
       const confNames = conf ? conf.names.join(' | ') : s.name;
       const sector = r.sector || 'Diversified & Conglomerates';
       const rsi = r.rsi !== undefined ? r.rsi : (r.rsi_w !== undefined ? r.rsi_w : '');
       const chg = r.chg_open !== undefined ? `${r.chg_open > 0 ? '+' : ''}${r.chg_open}%` : (r.chg_open_w !== undefined ? `Weekly: ${r.chg_open_w > 0 ? '+' : ''}${r.chg_open_w}%` : '');
       const vol = r.rel_vol !== undefined ? `${r.rel_vol}x (Rel Vol)` : (r.vol_chg !== undefined ? `${r.vol_chg > 0 ? '+' : ''}${r.vol_chg}% (Vol Chg)` : '—');
       const high52 = r.high_52w !== undefined ? r.high_52w : '—';
+      const setupInfo = r.setup_type ? `${r.setup_type} @ ${r.support_lvl} (Risk ${r.stop_risk}%)` : '—';
       const tvLink = `https://in.tradingview.com/chart/?symbol=NSE:${r.symbol}`;
 
-      csv += `"${s.name}","${confCount}","${confNames}","${s.timeframe}","${r.symbol}","${sector}","${r.date || ''}",${r.price},${rsi},"${chg}","${vol}",${high52},${r.mkt_cap},"${tvLink}"\n`;
+      csv += `"${s.name}","${confCount}","${confNames}","${s.timeframe}","${r.symbol}","${sector}","${r.date || ''}",${r.price},${rsi},"${chg}","${vol}",${high52},${r.mkt_cap},"${setupInfo}","${tvLink}"\n`;
     });
   });
 
@@ -2178,7 +2249,7 @@ let rsiSeries = null;
 
 function findStockSector(symbol) {
   if (!currentResults) return '';
-  for (const key of ['s1', 's2', 's3', 's4']) {
+  for (const key of ['s1', 's2', 's3', 's4', 's5']) {
     const list = currentResults[key] || [];
     const item = list.find(r => r.symbol === symbol);
     if (item && item.sector) return item.sector;

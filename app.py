@@ -330,6 +330,84 @@ def screener_4(sym, daily, weekly, mcap):
                     "sector": get_sector(sym), "date": date_str}
     except: pass
 
+def screener_5(sym, daily, weekly, mcap):
+    if mcap < 20 or len(daily) < 50: return None
+    try:
+        d = daily.iloc[-1]; prev = daily.iloc[-2]; recent = daily.iloc[-3:]
+        date_str = d.name.strftime("%d %b") if hasattr(d.name, "strftime") else ""
+
+        close = float(d["Close"]); open_p = float(d["Open"])
+        high_p = float(d["High"]); low_p = float(d["Low"])
+        sma50 = float(d["SMA50"]); ema10 = float(d["EMA10"])
+        ema20 = float(d["EMA20"]); sma20 = float(d["SMA20"])
+        rsi14 = float(d["RSI14"]); high_52w = float(d["52W_High"])
+        if any(np.isnan(x) for x in [close, open_p, high_p, low_p, sma50, ema10, ema20, sma20, rsi14, high_52w]):
+            return None
+
+        # 1. Leader uptrend & healthy momentum (not broken down, not overextended)
+        if not (close > sma50 and ema10 > ema20 and close >= high_52w * 0.75 and 48.0 <= rsi14 <= 70.0):
+            return None
+
+        # 2. Green bounce confirmation candle today
+        day_range = high_p - low_p
+        if day_range <= 0 or close <= open_p or close <= float(prev["Close"]):
+            return None
+        close_pos = (close - low_p) / day_range
+        if close_pos < 0.60:
+            return None
+
+        rel_vol = float(d["Rel_Vol"]) if pd.notna(d.get("Rel_Vol")) and np.isfinite(d["Rel_Vol"]) else 0.0
+        vol_chg = float(d["Vol_Chg"]) if pd.notna(d.get("Vol_Chg")) and np.isfinite(d["Vol_Chg"]) else 0.0
+        if not (close > float(prev["High"]) or vol_chg > 0 or rel_vol >= 0.9):
+            return None
+
+        # 3. Retest check within last 1-3 sessions (Breakout Level and/or EMA20/SMA20)
+        low_3d = float(recent["Low"].min())
+        close_3d_min = float(recent["Close"].min())
+
+        prior_base = daily.iloc[-45:-10]
+        bo_retest = False
+        bo_level = 0.0
+        if len(prior_base) >= 10:
+            bo_level = float(prior_base["High"].max())
+            broke_out = float(daily["Close"].iloc[-10:-1].max()) > bo_level
+            if bo_level > 0 and broke_out and low_3d <= bo_level * 1.02 and close_3d_min >= bo_level * 0.98 and close > bo_level:
+                bo_retest = True
+
+        ema_retest = (low_3d <= ema20 * 1.015) and (close_3d_min >= ema20 * 0.985) and (close > ema20)
+        sma_retest = (low_3d <= sma20 * 1.015) and (close_3d_min >= sma20 * 0.985) and (close > sma20)
+
+        if not (bo_retest or ema_retest or sma_retest):
+            return None
+
+        if bo_retest and (ema_retest or sma_retest):
+            setup_type, support_lvl = "Breakout + MA", bo_level
+        elif bo_retest:
+            setup_type, support_lvl = "Breakout Retest", bo_level
+        elif ema_retest:
+            setup_type, support_lvl = "EMA20 Bounce", ema20
+        else:
+            setup_type, support_lvl = "SMA20 Bounce", sma20
+
+        chg_val = d["Chg_Pct"] if pd.notna(d.get("Chg_Pct")) else d.get("Chg_Open", 0.0)
+        chg_val = float(chg_val) if pd.notna(chg_val) else 0.0
+        stop_risk = max(((close - low_3d) / close) * 100.0, 0.0)
+
+        return {
+            "symbol": sym.replace(".NS", ""),
+            "price": round(close, 2),
+            "rsi": round(rsi14, 1),
+            "rel_vol": round(rel_vol, 2),
+            "chg_open": round(chg_val, 2),
+            "setup_type": setup_type,
+            "support_lvl": round(support_lvl, 2),
+            "stop_risk": round(stop_risk, 1),
+            "mkt_cap": round(mcap, 1),
+            "sector": get_sector(sym),
+            "date": date_str
+        }
+    except: pass
+
 # ─── Scan ────────────────────────────────────────────────────────────────────
 
 scan_lock = threading.Lock()
@@ -350,7 +428,7 @@ def run_scan(scan_id):
     try:
         CHART_DATA_CACHE.clear()
         stocks = get_nse_stocks()
-        results = {"s1":[], "s2":[], "s3":[], "s4":[],
+        results = {"s1":[], "s2":[], "s3":[], "s4":[], "s5":[],
                    "timestamp": datetime.now().strftime("%d %b %Y, %I:%M %p"),
                    "elapsed_seconds": 0.0}
 
@@ -403,7 +481,7 @@ def run_scan(scan_id):
                     latest_close = df_sym["Close"].iloc[-1]
                     mcap = get_cached_mcap(sym, latest_close)
                     daily, weekly = compute_indicators(df_sym)
-                    for fn, key in [(screener_1,"s1"),(screener_2,"s2"),(screener_3,"s3"),(screener_4,"s4")]:
+                    for fn, key in [(screener_1,"s1"),(screener_2,"s2"),(screener_3,"s3"),(screener_4,"s4"),(screener_5,"s5")]:
                         r = fn(sym, daily, weekly, mcap)
                         if r: results[key].append(r)
                 except: pass
