@@ -35,8 +35,8 @@
 Workflow: [`.github/workflows/daily_scan.yml`](.github/workflows/daily_scan.yml) + [`run_scheduled_scan.py`](run_scheduled_scan.py)
 
 - Runs automatically **Mon–Fri** at:
-  - **`4:15 PM IST`** (`10:45 UTC`) — post-close Yahoo Finance EOD scan.
-  - **`6:15 PM IST`** (`12:45 UTC`) — post-Bhavcopy EOD scan + safe `mcap_cache.json` check (`--refresh-mcap`).
+  - **`4:17 PM IST`** (`10:47 UTC`) — post-close Yahoo Finance EOD scan.
+  - **`6:17 PM IST`** (`12:47 UTC`) — post-Bhavcopy EOD scan + safe `mcap_cache.json` check (`--refresh-mcap`).
 - Also supports manual **Run workflow** (`workflow_dispatch`, with optional `refresh_mcap` input) under **GitHub → Actions → Scheduled EOD Screener Scan**.
 - Saves results (with IST timestamps) to `latest_results.json` and commits/pushes to `main` via GitHub's built-in `GITHUB_TOKEN`.
 - On startup, [`app.py`](app.py) loads `latest_results.json` directly into memory so Render renders all 5 screeners in **`< 1 second`** while keeping the manual **Run Screeners** button available for ad-hoc scans.

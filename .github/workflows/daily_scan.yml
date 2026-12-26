@@ -2,10 +2,10 @@ name: Scheduled EOD Screener Scan
 
 on:
   schedule:
-    # Mon-Fri 4:15 PM IST (10:45 UTC) — post-close Yahoo EOD scan
-    - cron: "45 10 * * 1-5"
-    # Mon-Fri 6:15 PM IST (12:45 UTC) — post-Bhavcopy scan + safe mcap_cache check
-    - cron: "45 12 * * 1-5"
+    # Mon-Fri 4:17 PM IST (10:47 UTC) — post-close Yahoo EOD scan (off :45 peak minute)
+    - cron: "47 10 * * 1-5"
+    # Mon-Fri 6:17 PM IST (12:47 UTC) — post-Bhavcopy scan + safe mcap_cache check
+    - cron: "47 12 * * 1-5"
   workflow_dispatch:
     inputs:
       refresh_mcap:
@@ -41,7 +41,7 @@ jobs:
 
       - name: Run PINAKA EOD scan
         run: |
-          if [ "${{ github.event.schedule }}" = "45 12 * * 1-5" ] || [ "${{ github.event.inputs.refresh_mcap }}" = "true" ]; then
+          if [ "${{ github.event.schedule }}" = "47 12 * * 1-5" ] || [ "${{ github.event.inputs.refresh_mcap }}" = "true" ]; then
             echo "Running EOD scan with --refresh-mcap"
             python run_scheduled_scan.py --refresh-mcap
           else
