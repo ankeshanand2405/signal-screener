@@ -1,31 +1,19 @@
 {
   "status": "done",
-  "done": 1359,
-  "total": 1359,
-  "elapsed": 134.8,
-  "message": "Scheduled EOD scan completed in 134.8s.",
-  "updated_at_ist": "31 Dec 2026, 11:47 PM IST",
+  "done": 1355,
+  "total": 1355,
+  "elapsed": 111.4,
+  "message": "Scheduled EOD scan completed in 111.4s.",
+  "updated_at_ist": "01 Jan 2027, 01:47 AM IST",
   "results": {
     "s1": [
-      {
-        "symbol": "BAJFINANCE",
-        "price": 1104.1,
-        "rsi": 55.6,
-        "rel_vol": 1.0,
-        "chg_open": -1.01,
-        "mkt_cap": 6874.1,
-        "sector": "Banking & Financials",
-        "date": "31 Dec",
-        "atr": 28.45,
-        "atr_pct": 2.58
-      },
       {
         "symbol": "KOTAKBANK",
         "price": 521.7,
         "rsi": 58.2,
-        "rel_vol": 1.22,
+        "rel_vol": 1.13,
         "chg_open": 3.04,
-        "mkt_cap": 5189.7,
+        "mkt_cap": 5191.0,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 11.4,
@@ -35,7 +23,7 @@
         "symbol": "M&M",
         "price": 3480.3,
         "rsi": 56.3,
-        "rel_vol": 1.09,
+        "rel_vol": 0.99,
         "chg_open": 2.27,
         "mkt_cap": 4327.9,
         "sector": "Automobiles & Auto Parts",
@@ -47,7 +35,7 @@
         "symbol": "BAJAJ-AUTO",
         "price": 10840.0,
         "rsi": 61.6,
-        "rel_vol": 1.97,
+        "rel_vol": 1.93,
         "chg_open": 4.23,
         "mkt_cap": 2978.9,
         "sector": "Automobiles & Auto Parts",
@@ -59,7 +47,7 @@
         "symbol": "POWERGRID",
         "price": 272.9,
         "rsi": 58.7,
-        "rel_vol": 1.36,
+        "rel_vol": 1.32,
         "chg_open": -0.29,
         "mkt_cap": 2538.1,
         "sector": "Energy, Power & Utilities",
@@ -73,7 +61,7 @@
         "rsi": 64.3,
         "rel_vol": 1.37,
         "chg_open": 1.47,
-        "mkt_cap": 2329.5,
+        "mkt_cap": 2329.7,
         "sector": "Automobiles & Auto Parts",
         "date": "31 Dec",
         "atr": 168.78,
@@ -83,7 +71,7 @@
         "symbol": "SOLARINDS",
         "price": 20250.0,
         "rsi": 57.6,
-        "rel_vol": 1.03,
+        "rel_vol": 1.0,
         "chg_open": -0.74,
         "mkt_cap": 1832.4,
         "sector": "Energy, Power & Utilities",
@@ -97,7 +85,7 @@
         "rsi": 65.7,
         "rel_vol": 1.17,
         "chg_open": 1.31,
-        "mkt_cap": 1285.9,
+        "mkt_cap": 1287.7,
         "sector": "Retail, Fashion & Textiles",
         "date": "31 Dec",
         "atr": 10.45,
@@ -107,9 +95,9 @@
         "symbol": "LODHA",
         "price": 1280.0,
         "rsi": 60.4,
-        "rel_vol": 1.4,
+        "rel_vol": 1.36,
         "chg_open": 4.91,
-        "mkt_cap": 1279.1,
+        "mkt_cap": 1279.4,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 48.51,
@@ -119,9 +107,9 @@
         "symbol": "MANKIND",
         "price": 2846.5,
         "rsi": 61.4,
-        "rel_vol": 1.12,
+        "rel_vol": 1.09,
         "chg_open": 2.58,
-        "mkt_cap": 1175.7,
+        "mkt_cap": 1175.8,
         "sector": "Pharma & Healthcare",
         "date": "31 Dec",
         "atr": 60.77,
@@ -133,7 +121,7 @@
         "rsi": 62.3,
         "rel_vol": 2.3,
         "chg_open": 2.98,
-        "mkt_cap": 866.0,
+        "mkt_cap": 866.4,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 37.57,
@@ -241,7 +229,7 @@
         "rsi": 55.8,
         "rel_vol": 2.06,
         "chg_open": 3.91,
-        "mkt_cap": 249.5,
+        "mkt_cap": 249.9,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 13.19,
@@ -260,6 +248,18 @@
         "atr_pct": 4.17
       },
       {
+        "symbol": "TBOTEK",
+        "price": 1660.6,
+        "rsi": 68.4,
+        "rel_vol": 5.0,
+        "chg_open": 5.25,
+        "mkt_cap": 180.3,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 64.32,
+        "atr_pct": 3.87
+      },
+      {
         "symbol": "JSWCEMENT",
         "price": 127.44,
         "rsi": 58.2,
@@ -270,18 +270,6 @@
         "date": "31 Dec",
         "atr": 3.53,
         "atr_pct": 2.77
-      },
-      {
-        "symbol": "TBOTEK",
-        "price": 1660.6,
-        "rsi": 68.4,
-        "rel_vol": 4.99,
-        "chg_open": 5.25,
-        "mkt_cap": 180.3,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 64.32,
-        "atr_pct": 3.87
       },
       {
         "symbol": "BAYERCROP",
@@ -337,7 +325,7 @@
         "rsi": 64.7,
         "rel_vol": 2.21,
         "chg_open": 3.27,
-        "mkt_cap": 102.6,
+        "mkt_cap": 104.8,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 18.44,
@@ -380,6 +368,18 @@
         "atr_pct": 3.24
       },
       {
+        "symbol": "MPIMANIPAL",
+        "price": 321.25,
+        "rsi": 60.2,
+        "rel_vol": 7.67,
+        "chg_open": 7.33,
+        "mkt_cap": 74.5,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 18.29,
+        "atr_pct": 5.69
+      },
+      {
         "symbol": "DODLA",
         "price": 1098.6,
         "rsi": 62.5,
@@ -404,16 +404,16 @@
         "atr_pct": 2.67
       },
       {
-        "symbol": "MPIMANIPAL",
-        "price": 321.25,
-        "rsi": 60.2,
-        "rel_vol": 7.66,
-        "chg_open": 7.33,
-        "mkt_cap": 74.5,
+        "symbol": "DBL",
+        "price": 392.5,
+        "rsi": 58.7,
+        "rel_vol": 177.13,
+        "chg_open": 15.54,
+        "mkt_cap": 63.8,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
-        "atr": 18.29,
-        "atr_pct": 5.69
+        "atr": 15.14,
+        "atr_pct": 3.86
       },
       {
         "symbol": "SHREMINVIT",
@@ -426,18 +426,6 @@
         "date": "30 Dec",
         "atr": 0.17,
         "atr_pct": 0.16
-      },
-      {
-        "symbol": "DBL",
-        "price": 392.5,
-        "rsi": 58.7,
-        "rel_vol": 177.13,
-        "chg_open": 15.54,
-        "mkt_cap": 63.8,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 15.14,
-        "atr_pct": 3.86
       },
       {
         "symbol": "CHEMPLASTS",
@@ -493,7 +481,7 @@
         "rsi": 67.5,
         "rel_vol": 3.53,
         "chg_open": 2.76,
-        "mkt_cap": 43.6,
+        "mkt_cap": 45.1,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 88.52,
@@ -505,7 +493,7 @@
         "rsi": 60.0,
         "rel_vol": 1.47,
         "chg_open": 3.13,
-        "mkt_cap": 40.4,
+        "mkt_cap": 40.5,
         "sector": "Metals, Mining & Steel",
         "date": "31 Dec",
         "atr": 17.41,
@@ -565,11 +553,22 @@
         "price": 1104.1,
         "rsi_w": 58.0,
         "chg_open_w": 2.71,
-        "mkt_cap": 6874.1,
+        "mkt_cap": 7005.5,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 28.45,
         "atr_pct": 2.58
+      },
+      {
+        "symbol": "KOTAKBANK",
+        "price": 521.7,
+        "rsi_w": 68.4,
+        "chg_open_w": 2.29,
+        "mkt_cap": 5191.0,
+        "sector": "Banking & Financials",
+        "date": "31 Dec",
+        "atr": 11.4,
+        "atr_pct": 2.19
       },
       {
         "symbol": "SUNPHARMA",
@@ -583,22 +582,11 @@
         "atr_pct": 2.25
       },
       {
-        "symbol": "KOTAKBANK",
-        "price": 521.7,
-        "rsi_w": 68.4,
-        "chg_open_w": 2.29,
-        "mkt_cap": 5189.7,
-        "sector": "Banking & Financials",
-        "date": "31 Dec",
-        "atr": 11.4,
-        "atr_pct": 2.19
-      },
-      {
         "symbol": "AXISBANK",
         "price": 1401.7,
         "rsi_w": 57.5,
         "chg_open_w": 0.6,
-        "mkt_cap": 4364.3,
+        "mkt_cap": 4368.0,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 26.68,
@@ -642,7 +630,7 @@
         "price": 296.3,
         "rsi_w": 55.4,
         "chg_open_w": -0.07,
-        "mkt_cap": 3712.8,
+        "mkt_cap": 3713.5,
         "sector": "FMCG, Food & Beverages",
         "date": "31 Dec",
         "atr": 5.95,
@@ -664,7 +652,7 @@
         "price": 8485.5,
         "rsi_w": 65.9,
         "chg_open_w": 1.81,
-        "mkt_cap": 2329.5,
+        "mkt_cap": 2329.7,
         "sector": "Automobiles & Auto Parts",
         "date": "31 Dec",
         "atr": 168.78,
@@ -715,11 +703,22 @@
         "atr_pct": 2.71
       },
       {
+        "symbol": "TRENT",
+        "price": 3378.0,
+        "rsi_w": 60.8,
+        "chg_open_w": 5.2,
+        "mkt_cap": 1801.3,
+        "sector": "Retail, Fashion & Textiles",
+        "date": "31 Dec",
+        "atr": 85.02,
+        "atr_pct": 2.52
+      },
+      {
         "symbol": "TECHM",
         "price": 918.0,
         "rsi_w": 60.6,
         "chg_open_w": 3.07,
-        "mkt_cap": 1799.6,
+        "mkt_cap": 1800.5,
         "sector": "IT & Software Services",
         "date": "31 Dec",
         "atr": 26.09,
@@ -735,17 +734,6 @@
         "date": "31 Dec",
         "atr": 4.85,
         "atr_pct": 2.95
-      },
-      {
-        "symbol": "TRENT",
-        "price": 3378.0,
-        "rsi_w": 60.8,
-        "chg_open_w": 5.2,
-        "mkt_cap": 1801.3,
-        "sector": "Retail, Fashion & Textiles",
-        "date": "31 Dec",
-        "atr": 85.02,
-        "atr_pct": 2.52
       },
       {
         "symbol": "PNB",
@@ -825,22 +813,11 @@
         "atr_pct": 3.48
       },
       {
-        "symbol": "LENSKART",
-        "price": 721.0,
-        "rsi_w": 62.2,
-        "chg_open_w": 1.22,
-        "mkt_cap": 1254.0,
-        "sector": "Retail, Fashion & Textiles",
-        "date": "31 Dec",
-        "atr": 19.26,
-        "atr_pct": 2.67
-      },
-      {
         "symbol": "MEESHO",
         "price": 277.95,
         "rsi_w": 74.0,
         "chg_open_w": 4.3,
-        "mkt_cap": 1285.9,
+        "mkt_cap": 1287.7,
         "sector": "Retail, Fashion & Textiles",
         "date": "31 Dec",
         "atr": 10.45,
@@ -851,18 +828,29 @@
         "price": 1280.0,
         "rsi_w": 60.1,
         "chg_open_w": 7.83,
-        "mkt_cap": 1279.1,
+        "mkt_cap": 1279.4,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 48.51,
         "atr_pct": 3.79
       },
       {
+        "symbol": "LENSKART",
+        "price": 721.0,
+        "rsi_w": 62.2,
+        "chg_open_w": 1.22,
+        "mkt_cap": 1254.4,
+        "sector": "Retail, Fashion & Textiles",
+        "date": "31 Dec",
+        "atr": 19.26,
+        "atr_pct": 2.67
+      },
+      {
         "symbol": "MANKIND",
         "price": 2846.5,
         "rsi_w": 68.2,
         "chg_open_w": 1.3,
-        "mkt_cap": 1175.7,
+        "mkt_cap": 1175.8,
         "sector": "Pharma & Healthcare",
         "date": "31 Dec",
         "atr": 60.77,
@@ -873,11 +861,22 @@
         "price": 2686.3,
         "rsi_w": 55.6,
         "chg_open_w": 2.53,
-        "mkt_cap": 1152.6,
+        "mkt_cap": 1153.3,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 67.6,
         "atr_pct": 2.52
+      },
+      {
+        "symbol": "ABCAPITAL",
+        "price": 408.2,
+        "rsi_w": 55.2,
+        "chg_open_w": 1.58,
+        "mkt_cap": 1118.4,
+        "sector": "Banking & Financials",
+        "date": "31 Dec",
+        "atr": 10.47,
+        "atr_pct": 2.57
       },
       {
         "symbol": "AUROPHARMA",
@@ -891,37 +890,26 @@
         "atr_pct": 2.1
       },
       {
-        "symbol": "ABCAPITAL",
-        "price": 408.2,
-        "rsi_w": 55.2,
-        "chg_open_w": 1.58,
-        "mkt_cap": 1117.5,
-        "sector": "Banking & Financials",
+        "symbol": "NYKAA",
+        "price": 385.6,
+        "rsi_w": 66.9,
+        "chg_open_w": 2.62,
+        "mkt_cap": 1105.0,
+        "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
-        "atr": 10.47,
-        "atr_pct": 2.57
+        "atr": 9.68,
+        "atr_pct": 2.51
       },
       {
         "symbol": "MAXHEALTH",
         "price": 1115.8,
         "rsi_w": 58.8,
         "chg_open_w": 1.88,
-        "mkt_cap": 1086.0,
+        "mkt_cap": 1086.5,
         "sector": "Pharma & Healthcare",
         "date": "31 Dec",
         "atr": 30.03,
         "atr_pct": 2.69
-      },
-      {
-        "symbol": "NYKAA",
-        "price": 385.6,
-        "rsi_w": 66.9,
-        "chg_open_w": 2.62,
-        "mkt_cap": 1104.5,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 9.68,
-        "atr_pct": 2.51
       },
       {
         "symbol": "MANIPALHOS",
@@ -939,7 +927,7 @@
         "price": 2290.0,
         "rsi_w": 67.5,
         "chg_open_w": 5.05,
-        "mkt_cap": 1014.4,
+        "mkt_cap": 1015.1,
         "sector": "IT & Software Services",
         "date": "31 Dec",
         "atr": 70.22,
@@ -972,7 +960,7 @@
         "price": 1733.3,
         "rsi_w": 55.5,
         "chg_open_w": 4.26,
-        "mkt_cap": 866.0,
+        "mkt_cap": 866.4,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 37.57,
@@ -983,7 +971,7 @@
         "price": 2414.5,
         "rsi_w": 69.1,
         "chg_open_w": 5.12,
-        "mkt_cap": 863.6,
+        "mkt_cap": 863.7,
         "sector": "Real Estate & Infrastructure",
         "date": "31 Dec",
         "atr": 79.02,
@@ -1016,7 +1004,7 @@
         "price": 1352.0,
         "rsi_w": 72.5,
         "chg_open_w": 4.85,
-        "mkt_cap": 815.2,
+        "mkt_cap": 817.3,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 41.18,
@@ -1071,7 +1059,7 @@
         "price": 21.02,
         "rsi_w": 55.9,
         "chg_open_w": 6.75,
-        "mkt_cap": 659.8,
+        "mkt_cap": 659.9,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 0.82,
@@ -1082,7 +1070,7 @@
         "price": 1034.0,
         "rsi_w": 75.5,
         "chg_open_w": 6.17,
-        "mkt_cap": 645.3,
+        "mkt_cap": 647.1,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 26.61,
@@ -1122,11 +1110,22 @@
         "atr_pct": 1.46
       },
       {
+        "symbol": "CPPLUS",
+        "price": 4579.5,
+        "rsi_w": 68.5,
+        "chg_open_w": 4.23,
+        "mkt_cap": 561.8,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 185.33,
+        "atr_pct": 4.05
+      },
+      {
         "symbol": "360ONE",
         "price": 1285.0,
         "rsi_w": 64.8,
         "chg_open_w": 4.16,
-        "mkt_cap": 551.1,
+        "mkt_cap": 557.6,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 35.74,
@@ -1137,22 +1136,11 @@
         "price": 3377.0,
         "rsi_w": 69.5,
         "chg_open_w": 0.44,
-        "mkt_cap": 557.2,
+        "mkt_cap": 557.3,
         "sector": "Pharma & Healthcare",
         "date": "31 Dec",
         "atr": 89.73,
         "atr_pct": 2.66
-      },
-      {
-        "symbol": "CPPLUS",
-        "price": 4579.5,
-        "rsi_w": 68.5,
-        "chg_open_w": 4.23,
-        "mkt_cap": 541.8,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 185.33,
-        "atr_pct": 4.05
       },
       {
         "symbol": "GLAXO",
@@ -1199,6 +1187,17 @@
         "atr_pct": 3.03
       },
       {
+        "symbol": "ITCHOTELS",
+        "price": 201.05,
+        "rsi_w": 66.1,
+        "chg_open_w": 2.68,
+        "mkt_cap": 418.9,
+        "sector": "Hotels, Tourism & Leisure",
+        "date": "31 Dec",
+        "atr": 5.24,
+        "atr_pct": 2.61
+      },
+      {
         "symbol": "ANANDRATHI",
         "price": 2490.0,
         "rsi_w": 72.3,
@@ -1208,17 +1207,6 @@
         "date": "31 Dec",
         "atr": 48.46,
         "atr_pct": 1.95
-      },
-      {
-        "symbol": "ITCHOTELS",
-        "price": 201.05,
-        "rsi_w": 66.1,
-        "chg_open_w": 2.68,
-        "mkt_cap": 418.8,
-        "sector": "Hotels, Tourism & Leisure",
-        "date": "31 Dec",
-        "atr": 5.24,
-        "atr_pct": 2.61
       },
       {
         "symbol": "NH",
@@ -1236,7 +1224,7 @@
         "price": 25670.0,
         "rsi_w": 60.7,
         "chg_open_w": 0.81,
-        "mkt_cap": 406.8,
+        "mkt_cap": 407.0,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 1008.7,
@@ -1247,22 +1235,11 @@
         "price": 639.85,
         "rsi_w": 69.0,
         "chg_open_w": 0.02,
-        "mkt_cap": 376.6,
+        "mkt_cap": 376.7,
         "sector": "Pharma & Healthcare",
         "date": "31 Dec",
         "atr": 21.2,
         "atr_pct": 3.31
-      },
-      {
-        "symbol": "PPLPHARMA",
-        "price": 270.42,
-        "rsi_w": 72.7,
-        "chg_open_w": -0.29,
-        "mkt_cap": 360.0,
-        "sector": "Pharma & Healthcare",
-        "date": "31 Dec",
-        "atr": 8.68,
-        "atr_pct": 3.21
       },
       {
         "symbol": "CRAFTSMAN",
@@ -1276,11 +1253,22 @@
         "atr_pct": 3.35
       },
       {
+        "symbol": "PPLPHARMA",
+        "price": 270.42,
+        "rsi_w": 72.7,
+        "chg_open_w": -0.29,
+        "mkt_cap": 360.0,
+        "sector": "Pharma & Healthcare",
+        "date": "31 Dec",
+        "atr": 8.68,
+        "atr_pct": 3.21
+      },
+      {
         "symbol": "ANGELONE",
         "price": 388.8,
         "rsi_w": 65.2,
         "chg_open_w": 3.5,
-        "mkt_cap": 355.4,
+        "mkt_cap": 355.9,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 14.49,
@@ -1302,7 +1290,7 @@
         "price": 2128.6,
         "rsi_w": 72.6,
         "chg_open_w": 1.42,
-        "mkt_cap": 352.4,
+        "mkt_cap": 352.6,
         "sector": "Pharma & Healthcare",
         "date": "31 Dec",
         "atr": 102.71,
@@ -1313,7 +1301,7 @@
         "price": 464.0,
         "rsi_w": 55.4,
         "chg_open_w": 1.06,
-        "mkt_cap": 347.7,
+        "mkt_cap": 348.0,
         "sector": "Logistics, Shipping & Aviation",
         "date": "31 Dec",
         "atr": 10.42,
@@ -1331,6 +1319,17 @@
         "atr_pct": 4.29
       },
       {
+        "symbol": "SANSERA",
+        "price": 5486.9,
+        "rsi_w": 77.0,
+        "chg_open_w": 1.74,
+        "mkt_cap": 342.6,
+        "sector": "Automobiles & Auto Parts",
+        "date": "31 Dec",
+        "atr": 187.28,
+        "atr_pct": 3.41
+      },
+      {
         "symbol": "MINDSPACE",
         "price": 510.96,
         "rsi_w": 67.9,
@@ -1340,28 +1339,6 @@
         "date": "30 Dec",
         "atr": 6.91,
         "atr_pct": 1.35
-      },
-      {
-        "symbol": "SANSERA",
-        "price": 5486.9,
-        "rsi_w": 77.0,
-        "chg_open_w": 1.74,
-        "mkt_cap": 342.4,
-        "sector": "Automobiles & Auto Parts",
-        "date": "31 Dec",
-        "atr": 187.28,
-        "atr_pct": 3.41
-      },
-      {
-        "symbol": "LALPATHLAB",
-        "price": 1980.2,
-        "rsi_w": 60.6,
-        "chg_open_w": 2.01,
-        "mkt_cap": 332.4,
-        "sector": "Pharma & Healthcare",
-        "date": "31 Dec",
-        "atr": 51.88,
-        "atr_pct": 2.62
       },
       {
         "symbol": "KIMS",
@@ -1375,15 +1352,15 @@
         "atr_pct": 2.91
       },
       {
-        "symbol": "ASAHIINDIA",
-        "price": 1150.0,
-        "rsi_w": 65.2,
-        "chg_open_w": 0.61,
-        "mkt_cap": 293.2,
-        "sector": "Consumer Durables & Electronics",
+        "symbol": "LALPATHLAB",
+        "price": 1980.2,
+        "rsi_w": 60.6,
+        "chg_open_w": 2.01,
+        "mkt_cap": 332.4,
+        "sector": "Pharma & Healthcare",
         "date": "31 Dec",
-        "atr": 33.73,
-        "atr_pct": 2.93
+        "atr": 51.88,
+        "atr_pct": 2.62
       },
       {
         "symbol": "GABRIEL",
@@ -1397,11 +1374,22 @@
         "atr_pct": 3.85
       },
       {
+        "symbol": "ASAHIINDIA",
+        "price": 1150.0,
+        "rsi_w": 65.2,
+        "chg_open_w": 0.61,
+        "mkt_cap": 293.2,
+        "sector": "Consumer Durables & Electronics",
+        "date": "31 Dec",
+        "atr": 33.73,
+        "atr_pct": 2.93
+      },
+      {
         "symbol": "AETHER",
         "price": 2109.7,
         "rsi_w": 70.8,
         "chg_open_w": 1.19,
-        "mkt_cap": 280.0,
+        "mkt_cap": 280.1,
         "sector": "Chemicals & Fertilizers",
         "date": "31 Dec",
         "atr": 78.17,
@@ -1430,17 +1418,6 @@
         "atr_pct": 3.68
       },
       {
-        "symbol": "NXST",
-        "price": 166.04,
-        "rsi_w": 63.6,
-        "chg_open_w": 1.29,
-        "mkt_cap": 251.6,
-        "sector": "Diversified & Conglomerates",
-        "date": "30 Dec",
-        "atr": 3.0,
-        "atr_pct": 1.81
-      },
-      {
         "symbol": "WELSPUNLIV",
         "price": 271.65,
         "rsi_w": 67.8,
@@ -1452,11 +1429,22 @@
         "atr_pct": 4.19
       },
       {
+        "symbol": "NXST",
+        "price": 166.04,
+        "rsi_w": 63.6,
+        "chg_open_w": 1.29,
+        "mkt_cap": 251.6,
+        "sector": "Diversified & Conglomerates",
+        "date": "30 Dec",
+        "atr": 3.0,
+        "atr_pct": 1.81
+      },
+      {
         "symbol": "MILKYMIST",
         "price": 324.15,
         "rsi_w": 65.4,
         "chg_open_w": 4.03,
-        "mkt_cap": 249.5,
+        "mkt_cap": 249.9,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 13.19,
@@ -1507,70 +1495,15 @@
         "atr_pct": 2.5
       },
       {
-        "symbol": "MINDACORP",
-        "price": 816.2,
-        "rsi_w": 67.3,
-        "chg_open_w": 0.04,
-        "mkt_cap": 195.1,
-        "sector": "Capital Goods & Engineering",
-        "date": "31 Dec",
-        "atr": 27.95,
-        "atr_pct": 3.42
-      },
-      {
-        "symbol": "ENGINERSIN",
-        "price": 338.8,
-        "rsi_w": 66.6,
-        "chg_open_w": 1.54,
-        "mkt_cap": 190.4,
-        "sector": "Real Estate & Infrastructure",
-        "date": "31 Dec",
-        "atr": 13.08,
-        "atr_pct": 3.86
-      },
-      {
-        "symbol": "ALIVUS",
-        "price": 1565.0,
-        "rsi_w": 70.1,
-        "chg_open_w": 4.34,
-        "mkt_cap": 192.1,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 50.81,
-        "atr_pct": 3.25
-      },
-      {
         "symbol": "SHADOWFAX",
         "price": 333.95,
         "rsi_w": 71.0,
         "chg_open_w": 6.3,
-        "mkt_cap": 196.0,
+        "mkt_cap": 196.7,
         "sector": "Logistics, Shipping & Aviation",
         "date": "31 Dec",
         "atr": 12.25,
         "atr_pct": 3.67
-      },
-      {
-        "symbol": "EMAMILTD",
-        "price": 436.8,
-        "rsi_w": 60.1,
-        "chg_open_w": 10.01,
-        "mkt_cap": 190.7,
-        "sector": "FMCG, Food & Beverages",
-        "date": "31 Dec",
-        "atr": 13.82,
-        "atr_pct": 3.16
-      },
-      {
-        "symbol": "AGARWALEYE",
-        "price": 583.15,
-        "rsi_w": 66.4,
-        "chg_open_w": 0.53,
-        "mkt_cap": 184.9,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 19.02,
-        "atr_pct": 3.26
       },
       {
         "symbol": "LUMAXTECH",
@@ -1584,26 +1517,70 @@
         "atr_pct": 4.17
       },
       {
+        "symbol": "MINDACORP",
+        "price": 816.2,
+        "rsi_w": 67.3,
+        "chg_open_w": 0.04,
+        "mkt_cap": 195.1,
+        "sector": "Capital Goods & Engineering",
+        "date": "31 Dec",
+        "atr": 27.95,
+        "atr_pct": 3.42
+      },
+      {
+        "symbol": "AGARWALEYE",
+        "price": 583.15,
+        "rsi_w": 66.4,
+        "chg_open_w": 0.53,
+        "mkt_cap": 193.8,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 19.02,
+        "atr_pct": 3.26
+      },
+      {
+        "symbol": "ALIVUS",
+        "price": 1565.0,
+        "rsi_w": 70.1,
+        "chg_open_w": 4.34,
+        "mkt_cap": 192.5,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 50.81,
+        "atr_pct": 3.25
+      },
+      {
+        "symbol": "ENGINERSIN",
+        "price": 338.8,
+        "rsi_w": 66.6,
+        "chg_open_w": 1.54,
+        "mkt_cap": 190.4,
+        "sector": "Real Estate & Infrastructure",
+        "date": "31 Dec",
+        "atr": 13.08,
+        "atr_pct": 3.86
+      },
+      {
         "symbol": "HONASA",
         "price": 582.0,
         "rsi_w": 69.3,
         "chg_open_w": 1.16,
-        "mkt_cap": 189.7,
+        "mkt_cap": 189.9,
         "sector": "FMCG, Food & Beverages",
         "date": "31 Dec",
         "atr": 20.09,
         "atr_pct": 3.45
       },
       {
-        "symbol": "INDGN",
-        "price": 716.15,
-        "rsi_w": 75.0,
-        "chg_open_w": 1.42,
-        "mkt_cap": 172.6,
-        "sector": "Capital Goods & Engineering",
+        "symbol": "EMAMILTD",
+        "price": 436.8,
+        "rsi_w": 60.1,
+        "chg_open_w": 10.01,
+        "mkt_cap": 187.5,
+        "sector": "FMCG, Food & Beverages",
         "date": "31 Dec",
-        "atr": 21.6,
-        "atr_pct": 3.02
+        "atr": 13.82,
+        "atr_pct": 3.16
       },
       {
         "symbol": "BBOX",
@@ -1617,6 +1594,17 @@
         "atr_pct": 5.8
       },
       {
+        "symbol": "TBOTEK",
+        "price": 1660.6,
+        "rsi_w": 59.2,
+        "chg_open_w": 12.48,
+        "mkt_cap": 180.3,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 64.32,
+        "atr_pct": 3.87
+      },
+      {
         "symbol": "SUDEEPPHRM",
         "price": 1549.0,
         "rsi_w": 71.5,
@@ -1626,28 +1614,6 @@
         "date": "31 Dec",
         "atr": 75.34,
         "atr_pct": 4.86
-      },
-      {
-        "symbol": "KFINTECH",
-        "price": 995.0,
-        "rsi_w": 56.8,
-        "chg_open_w": 3.18,
-        "mkt_cap": 172.0,
-        "sector": "Banking & Financials",
-        "date": "31 Dec",
-        "atr": 29.24,
-        "atr_pct": 2.94
-      },
-      {
-        "symbol": "SEDEMAC",
-        "price": 3754.7,
-        "rsi_w": 73.1,
-        "chg_open_w": 2.42,
-        "mkt_cap": 165.8,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 145.24,
-        "atr_pct": 3.87
       },
       {
         "symbol": "JSWCEMENT",
@@ -1661,37 +1627,48 @@
         "atr_pct": 2.77
       },
       {
+        "symbol": "INDGN",
+        "price": 716.15,
+        "rsi_w": 75.0,
+        "chg_open_w": 1.42,
+        "mkt_cap": 172.7,
+        "sector": "Capital Goods & Engineering",
+        "date": "31 Dec",
+        "atr": 21.6,
+        "atr_pct": 3.02
+      },
+      {
+        "symbol": "KFINTECH",
+        "price": 995.0,
+        "rsi_w": 56.8,
+        "chg_open_w": 3.18,
+        "mkt_cap": 172.1,
+        "sector": "Banking & Financials",
+        "date": "31 Dec",
+        "atr": 29.24,
+        "atr_pct": 2.94
+      },
+      {
         "symbol": "RKFORGE",
         "price": 915.15,
         "rsi_w": 68.5,
         "chg_open_w": 4.18,
-        "mkt_cap": 166.7,
+        "mkt_cap": 169.8,
         "sector": "Automobiles & Auto Parts",
         "date": "31 Dec",
         "atr": 32.06,
         "atr_pct": 3.5
       },
       {
-        "symbol": "TBOTEK",
-        "price": 1660.6,
-        "rsi_w": 59.2,
-        "chg_open_w": 12.48,
-        "mkt_cap": 180.3,
+        "symbol": "SEDEMAC",
+        "price": 3754.7,
+        "rsi_w": 73.1,
+        "chg_open_w": 2.42,
+        "mkt_cap": 166.1,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
-        "atr": 64.32,
+        "atr": 145.24,
         "atr_pct": 3.87
-      },
-      {
-        "symbol": "CORONA",
-        "price": 2637.4,
-        "rsi_w": 70.5,
-        "chg_open_w": 0.93,
-        "mkt_cap": 161.3,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 88.74,
-        "atr_pct": 3.36
       },
       {
         "symbol": "ACE",
@@ -1705,6 +1682,17 @@
         "atr_pct": 3.41
       },
       {
+        "symbol": "CORONA",
+        "price": 2637.4,
+        "rsi_w": 70.5,
+        "chg_open_w": 0.93,
+        "mkt_cap": 161.3,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 88.74,
+        "atr_pct": 3.36
+      },
+      {
         "symbol": "ARVIND",
         "price": 553.55,
         "rsi_w": 58.2,
@@ -1714,17 +1702,6 @@
         "date": "31 Dec",
         "atr": 18.49,
         "atr_pct": 3.34
-      },
-      {
-        "symbol": "METROPOLIS",
-        "price": 666.65,
-        "rsi_w": 70.9,
-        "chg_open_w": 5.52,
-        "mkt_cap": 138.3,
-        "sector": "Pharma & Healthcare",
-        "date": "31 Dec",
-        "atr": 23.11,
-        "atr_pct": 3.47
       },
       {
         "symbol": "BALRAMCHIN",
@@ -1738,6 +1715,28 @@
         "atr_pct": 3.32
       },
       {
+        "symbol": "METROPOLIS",
+        "price": 666.65,
+        "rsi_w": 70.9,
+        "chg_open_w": 5.52,
+        "mkt_cap": 138.4,
+        "sector": "Pharma & Healthcare",
+        "date": "31 Dec",
+        "atr": 23.11,
+        "atr_pct": 3.47
+      },
+      {
+        "symbol": "QPOWER",
+        "price": 1692.1,
+        "rsi_w": 63.8,
+        "chg_open_w": -0.15,
+        "mkt_cap": 137.7,
+        "sector": "Capital Goods & Engineering",
+        "date": "31 Dec",
+        "atr": 76.26,
+        "atr_pct": 4.51
+      },
+      {
         "symbol": "ICIL",
         "price": 685.95,
         "rsi_w": 76.6,
@@ -1749,22 +1748,11 @@
         "atr_pct": 4.55
       },
       {
-        "symbol": "QPOWER",
-        "price": 1692.1,
-        "rsi_w": 63.8,
-        "chg_open_w": -0.15,
-        "mkt_cap": 131.0,
-        "sector": "Capital Goods & Engineering",
-        "date": "31 Dec",
-        "atr": 76.26,
-        "atr_pct": 4.51
-      },
-      {
         "symbol": "AMAGI",
         "price": 599.3,
         "rsi_w": 60.0,
         "chg_open_w": 5.33,
-        "mkt_cap": 131.9,
+        "mkt_cap": 133.5,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 22.62,
@@ -1775,7 +1763,7 @@
         "price": 557.45,
         "rsi_w": 56.4,
         "chg_open_w": 1.57,
-        "mkt_cap": 126.9,
+        "mkt_cap": 127.0,
         "sector": "IT & Software Services",
         "date": "31 Dec",
         "atr": 18.35,
@@ -1797,7 +1785,7 @@
         "price": 779.25,
         "rsi_w": 58.0,
         "chg_open_w": 0.46,
-        "mkt_cap": 119.1,
+        "mkt_cap": 119.2,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 29.6,
@@ -1859,17 +1847,6 @@
         "atr_pct": 5.13
       },
       {
-        "symbol": "OMNI",
-        "price": 688.9,
-        "rsi_w": 66.7,
-        "chg_open_w": 4.24,
-        "mkt_cap": 85.2,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 31.79,
-        "atr_pct": 4.61
-      },
-      {
         "symbol": "AJAXENGG",
         "price": 756.2,
         "rsi_w": 74.4,
@@ -1879,6 +1856,17 @@
         "date": "31 Dec",
         "atr": 30.93,
         "atr_pct": 4.09
+      },
+      {
+        "symbol": "OMNI",
+        "price": 688.9,
+        "rsi_w": 66.7,
+        "chg_open_w": 4.24,
+        "mkt_cap": 85.2,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 31.79,
+        "atr_pct": 4.61
       },
       {
         "symbol": "KRISHANA",
@@ -1892,17 +1880,6 @@
         "atr_pct": 3.01
       },
       {
-        "symbol": "TIMEX",
-        "price": 719.65,
-        "rsi_w": 60.2,
-        "chg_open_w": 1.82,
-        "mkt_cap": 72.6,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 36.64,
-        "atr_pct": 5.09
-      },
-      {
         "symbol": "ISGEC",
         "price": 1019.8,
         "rsi_w": 60.2,
@@ -1912,6 +1889,17 @@
         "date": "31 Dec",
         "atr": 33.04,
         "atr_pct": 3.24
+      },
+      {
+        "symbol": "TIMEX",
+        "price": 719.65,
+        "rsi_w": 60.2,
+        "chg_open_w": 1.82,
+        "mkt_cap": 72.6,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 36.64,
+        "atr_pct": 5.09
       },
       {
         "symbol": "SJS",
@@ -1925,17 +1913,6 @@
         "atr_pct": 3.24
       },
       {
-        "symbol": "RENTOMOJO",
-        "price": 658.65,
-        "rsi_w": 69.1,
-        "chg_open_w": 4.32,
-        "mkt_cap": 68.6,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 29.35,
-        "atr_pct": 4.46
-      },
-      {
         "symbol": "GOKEX",
         "price": 940.1,
         "rsi_w": 67.6,
@@ -1945,6 +1922,17 @@
         "date": "31 Dec",
         "atr": 34.87,
         "atr_pct": 3.71
+      },
+      {
+        "symbol": "RENTOMOJO",
+        "price": 658.65,
+        "rsi_w": 69.1,
+        "chg_open_w": 4.32,
+        "mkt_cap": 68.6,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 29.35,
+        "atr_pct": 4.46
       },
       {
         "symbol": "DODLA",
@@ -1991,17 +1979,6 @@
         "atr_pct": 3.16
       },
       {
-        "symbol": "THOMASCOOK",
-        "price": 120.52,
-        "rsi_w": 55.8,
-        "chg_open_w": 0.47,
-        "mkt_cap": 56.7,
-        "sector": "Hotels, Tourism & Leisure",
-        "date": "31 Dec",
-        "atr": 5.99,
-        "atr_pct": 4.97
-      },
-      {
         "symbol": "LUMAXIND",
         "price": 6080.5,
         "rsi_w": 60.0,
@@ -2011,6 +1988,17 @@
         "date": "31 Dec",
         "atr": 217.95,
         "atr_pct": 3.58
+      },
+      {
+        "symbol": "THOMASCOOK",
+        "price": 120.52,
+        "rsi_w": 55.8,
+        "chg_open_w": 0.47,
+        "mkt_cap": 56.7,
+        "sector": "Hotels, Tourism & Leisure",
+        "date": "31 Dec",
+        "atr": 5.99,
+        "atr_pct": 4.97
       },
       {
         "symbol": "KDDL",
@@ -2068,17 +2056,6 @@
         "atr_pct": 4.23
       },
       {
-        "symbol": "HARSHA",
-        "price": 528.65,
-        "rsi_w": 68.4,
-        "chg_open_w": 3.7,
-        "mkt_cap": 48.1,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 22.95,
-        "atr_pct": 4.34
-      },
-      {
         "symbol": "ZOTA",
         "price": 1404.0,
         "rsi_w": 57.1,
@@ -2090,15 +2067,15 @@
         "atr_pct": 3.26
       },
       {
-        "symbol": "DPABHUSHAN",
-        "price": 2060.8,
-        "rsi_w": 62.4,
-        "chg_open_w": 2.69,
-        "mkt_cap": 47.0,
+        "symbol": "HARSHA",
+        "price": 528.65,
+        "rsi_w": 68.4,
+        "chg_open_w": 3.7,
+        "mkt_cap": 48.1,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
-        "atr": 88.78,
-        "atr_pct": 4.31
+        "atr": 22.95,
+        "atr_pct": 4.34
       },
       {
         "symbol": "SHOPERSTOP",
@@ -2112,15 +2089,15 @@
         "atr_pct": 4.03
       },
       {
-        "symbol": "HAWKINCOOK",
-        "price": 8526.5,
-        "rsi_w": 62.8,
-        "chg_open_w": 2.32,
-        "mkt_cap": 45.1,
+        "symbol": "DPABHUSHAN",
+        "price": 2060.8,
+        "rsi_w": 62.4,
+        "chg_open_w": 2.69,
+        "mkt_cap": 47.1,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
-        "atr": 134.75,
-        "atr_pct": 1.58
+        "atr": 88.78,
+        "atr_pct": 4.31
       },
       {
         "symbol": "PARAGMILK",
@@ -2134,15 +2111,37 @@
         "atr_pct": 5.67
       },
       {
+        "symbol": "HAWKINCOOK",
+        "price": 8526.5,
+        "rsi_w": 62.8,
+        "chg_open_w": 2.32,
+        "mkt_cap": 45.1,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 134.75,
+        "atr_pct": 1.58
+      },
+      {
         "symbol": "AIMTRON",
         "price": 2094.05,
         "rsi_w": 66.5,
         "chg_open_w": 8.1,
-        "mkt_cap": 43.6,
+        "mkt_cap": 45.1,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 88.52,
         "atr_pct": 4.23
+      },
+      {
+        "symbol": "KITEX",
+        "price": 175.16,
+        "rsi_w": 59.7,
+        "chg_open_w": 4.41,
+        "mkt_cap": 34.9,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 10.57,
+        "atr_pct": 6.03
       },
       {
         "symbol": "MMFL",
@@ -2167,17 +2166,6 @@
         "atr_pct": 4.22
       },
       {
-        "symbol": "KITEX",
-        "price": 175.16,
-        "rsi_w": 59.7,
-        "chg_open_w": 4.41,
-        "mkt_cap": 34.9,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 10.57,
-        "atr_pct": 6.03
-      },
-      {
         "symbol": "BLSE",
         "price": 182.98,
         "rsi_w": 70.2,
@@ -2189,17 +2177,6 @@
         "atr_pct": 4.41
       },
       {
-        "symbol": "BBL",
-        "price": 2839.6,
-        "rsi_w": 60.7,
-        "chg_open_w": 0.87,
-        "mkt_cap": 32.1,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 120.6,
-        "atr_pct": 4.25
-      },
-      {
         "symbol": "ORIENTHOT",
         "price": 182.83,
         "rsi_w": 70.4,
@@ -2209,6 +2186,17 @@
         "date": "31 Dec",
         "atr": 5.32,
         "atr_pct": 2.91
+      },
+      {
+        "symbol": "BBL",
+        "price": 2839.6,
+        "rsi_w": 60.7,
+        "chg_open_w": 0.87,
+        "mkt_cap": 32.1,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 120.6,
+        "atr_pct": 4.25
       },
       {
         "symbol": "SPORTKING",
@@ -2233,17 +2221,6 @@
         "atr_pct": 3.64
       },
       {
-        "symbol": "TALBROAUTO",
-        "price": 439.55,
-        "rsi_w": 58.8,
-        "chg_open_w": 2.17,
-        "mkt_cap": 27.1,
-        "sector": "Automobiles & Auto Parts",
-        "date": "31 Dec",
-        "atr": 20.3,
-        "atr_pct": 4.62
-      },
-      {
         "symbol": "DIAMONDYD",
         "price": 1166.1,
         "rsi_w": 62.3,
@@ -2253,6 +2230,17 @@
         "date": "31 Dec",
         "atr": 38.22,
         "atr_pct": 3.28
+      },
+      {
+        "symbol": "TALBROAUTO",
+        "price": 439.55,
+        "rsi_w": 58.8,
+        "chg_open_w": 2.17,
+        "mkt_cap": 27.1,
+        "sector": "Automobiles & Auto Parts",
+        "date": "31 Dec",
+        "atr": 20.3,
+        "atr_pct": 4.62
       }
     ],
     "s3": [
@@ -2276,7 +2264,7 @@
         "chg_open": 2.98,
         "vol_chg": 183.9,
         "high_52w": 2005.22,
-        "mkt_cap": 866.0,
+        "mkt_cap": 866.4,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 37.57,
@@ -2289,7 +2277,7 @@
         "chg_open": 3.23,
         "vol_chg": 26.5,
         "high_52w": 656.0,
-        "mkt_cap": 376.6,
+        "mkt_cap": 376.7,
         "sector": "Pharma & Healthcare",
         "date": "31 Dec",
         "atr": 21.2,
@@ -2322,19 +2310,6 @@
         "atr_pct": 3.09
       },
       {
-        "symbol": "EXIDEIND",
-        "price": 408.55,
-        "rsi": 57.6,
-        "chg_open": 3.2,
-        "vol_chg": 41.9,
-        "high_52w": 496.4,
-        "mkt_cap": 347.3,
-        "sector": "Automobiles & Auto Parts",
-        "date": "31 Dec",
-        "atr": 13.11,
-        "atr_pct": 3.21
-      },
-      {
         "symbol": "URBANCO",
         "price": 204.36,
         "rsi": 62.3,
@@ -2346,6 +2321,19 @@
         "date": "31 Dec",
         "atr": 8.76,
         "atr_pct": 4.29
+      },
+      {
+        "symbol": "EXIDEIND",
+        "price": 408.55,
+        "rsi": 57.6,
+        "chg_open": 3.2,
+        "vol_chg": 42.0,
+        "high_52w": 496.4,
+        "mkt_cap": 347.3,
+        "sector": "Automobiles & Auto Parts",
+        "date": "31 Dec",
+        "atr": 13.11,
+        "atr_pct": 3.21
       },
       {
         "symbol": "THELEELA",
@@ -2361,19 +2349,6 @@
         "atr_pct": 3.68
       },
       {
-        "symbol": "RKFORGE",
-        "price": 915.15,
-        "rsi": 63.5,
-        "chg_open": 3.74,
-        "vol_chg": 0.6,
-        "high_52w": 930.9,
-        "mkt_cap": 166.7,
-        "sector": "Automobiles & Auto Parts",
-        "date": "31 Dec",
-        "atr": 32.06,
-        "atr_pct": 3.5
-      },
-      {
         "symbol": "TBOTEK",
         "price": 1660.6,
         "rsi": 68.4,
@@ -2385,6 +2360,19 @@
         "date": "31 Dec",
         "atr": 64.32,
         "atr_pct": 3.87
+      },
+      {
+        "symbol": "RKFORGE",
+        "price": 915.15,
+        "rsi": 63.5,
+        "chg_open": 3.74,
+        "vol_chg": 0.6,
+        "high_52w": 930.9,
+        "mkt_cap": 169.8,
+        "sector": "Automobiles & Auto Parts",
+        "date": "31 Dec",
+        "atr": 32.06,
+        "atr_pct": 3.5
       },
       {
         "symbol": "ARVIND",
@@ -2430,26 +2418,13 @@
         "price": 1019.8,
         "rsi": 57.2,
         "chg_open": 2.82,
-        "vol_chg": 60.3,
+        "vol_chg": 60.4,
         "high_52w": 1105.4,
         "mkt_cap": 75.0,
         "sector": "Capital Goods & Engineering",
         "date": "31 Dec",
         "atr": 33.04,
         "atr_pct": 3.24
-      },
-      {
-        "symbol": "ACI",
-        "price": 548.1,
-        "rsi": 57.5,
-        "chg_open": 3.18,
-        "vol_chg": 97.2,
-        "high_52w": 636.79,
-        "mkt_cap": 67.7,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 24.27,
-        "atr_pct": 4.43
       },
       {
         "symbol": "GOKEX",
@@ -2463,6 +2438,19 @@
         "date": "31 Dec",
         "atr": 34.87,
         "atr_pct": 3.71
+      },
+      {
+        "symbol": "ACI",
+        "price": 548.1,
+        "rsi": 57.5,
+        "chg_open": 3.18,
+        "vol_chg": 97.2,
+        "high_52w": 636.79,
+        "mkt_cap": 67.7,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 24.27,
+        "atr_pct": 4.43
       },
       {
         "symbol": "FIEMIND",
@@ -2510,7 +2498,7 @@
         "chg_open": 2.76,
         "vol_chg": 50.9,
         "high_52w": 2105.0,
-        "mkt_cap": 43.6,
+        "mkt_cap": 45.1,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 88.52,
@@ -2521,9 +2509,9 @@
         "price": 418.25,
         "rsi": 60.0,
         "chg_open": 3.13,
-        "vol_chg": 12.7,
+        "vol_chg": 12.8,
         "high_52w": 437.0,
-        "mkt_cap": 40.4,
+        "mkt_cap": 40.5,
         "sector": "Metals, Mining & Steel",
         "date": "31 Dec",
         "atr": 17.41,
@@ -2560,7 +2548,7 @@
         "price": 225.45,
         "rsi": 57.3,
         "chg_open": 4.91,
-        "vol_chg": 108.0,
+        "vol_chg": 108.1,
         "high_52w": 258.9,
         "mkt_cap": 28.3,
         "sector": "Diversified & Conglomerates",
@@ -2602,7 +2590,7 @@
         "rsi_w": 58.0,
         "chg_open_w": 2.71,
         "high_52w": 1176.4,
-        "mkt_cap": 6874.1,
+        "mkt_cap": 7005.5,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 28.45,
@@ -2614,7 +2602,7 @@
         "rsi_w": 68.4,
         "chg_open_w": 2.29,
         "high_52w": 537.05,
-        "mkt_cap": 5189.7,
+        "mkt_cap": 5191.0,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 11.4,
@@ -2681,18 +2669,6 @@
         "atr_pct": 2.71
       },
       {
-        "symbol": "TECHM",
-        "price": 918.0,
-        "rsi_w": 60.6,
-        "chg_open_w": 3.07,
-        "high_52w": 978.9,
-        "mkt_cap": 1799.6,
-        "sector": "IT & Software Services",
-        "date": "31 Dec",
-        "atr": 26.09,
-        "atr_pct": 2.84
-      },
-      {
         "symbol": "TRENT",
         "price": 3378.0,
         "rsi_w": 60.8,
@@ -2703,6 +2679,18 @@
         "date": "31 Dec",
         "atr": 85.02,
         "atr_pct": 2.52
+      },
+      {
+        "symbol": "TECHM",
+        "price": 918.0,
+        "rsi_w": 60.6,
+        "chg_open_w": 3.07,
+        "high_52w": 978.9,
+        "mkt_cap": 1800.5,
+        "sector": "IT & Software Services",
+        "date": "31 Dec",
+        "atr": 26.09,
+        "atr_pct": 2.84
       },
       {
         "symbol": "PNB",
@@ -2758,7 +2746,7 @@
         "rsi_w": 74.0,
         "chg_open_w": 4.3,
         "high_52w": 285.0,
-        "mkt_cap": 1285.9,
+        "mkt_cap": 1287.7,
         "sector": "Retail, Fashion & Textiles",
         "date": "31 Dec",
         "atr": 10.45,
@@ -2770,7 +2758,7 @@
         "rsi_w": 60.1,
         "chg_open_w": 7.83,
         "high_52w": 1340.24,
-        "mkt_cap": 1279.1,
+        "mkt_cap": 1279.4,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 48.51,
@@ -2782,7 +2770,7 @@
         "rsi_w": 55.6,
         "chg_open_w": 2.53,
         "high_52w": 2839.4,
-        "mkt_cap": 1152.6,
+        "mkt_cap": 1153.3,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 67.6,
@@ -2794,7 +2782,7 @@
         "rsi_w": 66.9,
         "chg_open_w": 2.62,
         "high_52w": 387.0,
-        "mkt_cap": 1104.5,
+        "mkt_cap": 1105.0,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 9.68,
@@ -2806,7 +2794,7 @@
         "rsi_w": 55.6,
         "chg_open_w": 5.26,
         "high_52w": 1960.0,
-        "mkt_cap": 1088.0,
+        "mkt_cap": 1089.7,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 53.34,
@@ -2818,7 +2806,7 @@
         "rsi_w": 67.5,
         "chg_open_w": 5.05,
         "high_52w": 2353.0,
-        "mkt_cap": 1014.4,
+        "mkt_cap": 1015.1,
         "sector": "IT & Software Services",
         "date": "31 Dec",
         "atr": 70.22,
@@ -2842,7 +2830,7 @@
         "rsi_w": 55.5,
         "chg_open_w": 4.26,
         "high_52w": 2005.22,
-        "mkt_cap": 866.0,
+        "mkt_cap": 866.4,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 37.57,
@@ -2854,7 +2842,7 @@
         "rsi_w": 69.1,
         "chg_open_w": 5.12,
         "high_52w": 2564.7,
-        "mkt_cap": 863.6,
+        "mkt_cap": 863.7,
         "sector": "Real Estate & Infrastructure",
         "date": "31 Dec",
         "atr": 79.02,
@@ -2878,7 +2866,7 @@
         "rsi_w": 72.5,
         "chg_open_w": 4.85,
         "high_52w": 1358.9,
-        "mkt_cap": 815.2,
+        "mkt_cap": 817.3,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 41.18,
@@ -2902,23 +2890,11 @@
         "rsi_w": 75.5,
         "chg_open_w": 6.17,
         "high_52w": 1034.0,
-        "mkt_cap": 645.3,
+        "mkt_cap": 647.1,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 26.61,
         "atr_pct": 2.57
-      },
-      {
-        "symbol": "WELCORP",
-        "price": 2345.0,
-        "rsi_w": 59.0,
-        "chg_open_w": 2.55,
-        "high_52w": 2900.0,
-        "mkt_cap": 618.6,
-        "sector": "Metals, Mining & Steel",
-        "date": "31 Dec",
-        "atr": 88.26,
-        "atr_pct": 3.76
       },
       {
         "symbol": "AEGISLOG",
@@ -2931,6 +2907,18 @@
         "date": "31 Dec",
         "atr": 64.93,
         "atr_pct": 3.91
+      },
+      {
+        "symbol": "WELCORP",
+        "price": 2345.0,
+        "rsi_w": 59.0,
+        "chg_open_w": 2.55,
+        "high_52w": 2900.0,
+        "mkt_cap": 618.6,
+        "sector": "Metals, Mining & Steel",
+        "date": "31 Dec",
+        "atr": 88.26,
+        "atr_pct": 3.76
       },
       {
         "symbol": "ABBOTINDIA",
@@ -2949,7 +2937,7 @@
         "price": 135025.0,
         "rsi_w": 59.2,
         "chg_open_w": 3.48,
-        "high_52w": 152841.6,
+        "high_52w": 152841.62,
         "mkt_cap": 572.7,
         "sector": "Automobiles & Auto Parts",
         "date": "31 Dec",
@@ -2957,28 +2945,28 @@
         "atr_pct": 1.46
       },
       {
-        "symbol": "360ONE",
-        "price": 1285.0,
-        "rsi_w": 64.8,
-        "chg_open_w": 4.16,
-        "high_52w": 1313.3,
-        "mkt_cap": 551.1,
-        "sector": "Banking & Financials",
-        "date": "31 Dec",
-        "atr": 35.74,
-        "atr_pct": 2.78
-      },
-      {
         "symbol": "CPPLUS",
         "price": 4579.5,
         "rsi_w": 68.5,
         "chg_open_w": 4.23,
         "high_52w": 4848.5,
-        "mkt_cap": 541.8,
+        "mkt_cap": 561.8,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 185.33,
         "atr_pct": 4.05
+      },
+      {
+        "symbol": "360ONE",
+        "price": 1285.0,
+        "rsi_w": 64.8,
+        "chg_open_w": 4.16,
+        "high_52w": 1313.3,
+        "mkt_cap": 557.6,
+        "sector": "Banking & Financials",
+        "date": "31 Dec",
+        "atr": 35.74,
+        "atr_pct": 2.78
       },
       {
         "symbol": "GLAXO",
@@ -3022,7 +3010,7 @@
         "rsi_w": 66.1,
         "chg_open_w": 2.68,
         "high_52w": 207.35,
-        "mkt_cap": 418.8,
+        "mkt_cap": 418.9,
         "sector": "Hotels, Tourism & Leisure",
         "date": "31 Dec",
         "atr": 5.24,
@@ -3058,7 +3046,7 @@
         "rsi_w": 65.2,
         "chg_open_w": 3.5,
         "high_52w": 410.85,
-        "mkt_cap": 355.4,
+        "mkt_cap": 355.9,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 14.49,
@@ -3077,16 +3065,16 @@
         "atr_pct": 3.09
       },
       {
-        "symbol": "NUVAMA",
-        "price": 1787.3,
-        "rsi_w": 54.1,
-        "chg_open_w": 2.21,
-        "high_52w": 2066.0,
-        "mkt_cap": 329.8,
-        "sector": "Banking & Financials",
+        "symbol": "KIMS",
+        "price": 792.1,
+        "rsi_w": 56.4,
+        "chg_open_w": 6.12,
+        "high_52w": 858.0,
+        "mkt_cap": 332.7,
+        "sector": "Pharma & Healthcare",
         "date": "31 Dec",
-        "atr": 51.29,
-        "atr_pct": 2.87
+        "atr": 23.02,
+        "atr_pct": 2.91
       },
       {
         "symbol": "LALPATHLAB",
@@ -3101,16 +3089,16 @@
         "atr_pct": 2.62
       },
       {
-        "symbol": "KIMS",
-        "price": 792.1,
-        "rsi_w": 56.4,
-        "chg_open_w": 6.12,
-        "high_52w": 858.0,
-        "mkt_cap": 332.7,
-        "sector": "Pharma & Healthcare",
+        "symbol": "NUVAMA",
+        "price": 1787.3,
+        "rsi_w": 54.1,
+        "chg_open_w": 2.21,
+        "high_52w": 2066.0,
+        "mkt_cap": 329.9,
+        "sector": "Banking & Financials",
         "date": "31 Dec",
-        "atr": 23.02,
-        "atr_pct": 2.91
+        "atr": 51.29,
+        "atr_pct": 2.87
       },
       {
         "symbol": "GABRIEL",
@@ -3166,7 +3154,7 @@
         "rsi_w": 65.4,
         "chg_open_w": 4.03,
         "high_52w": 372.0,
-        "mkt_cap": 249.5,
+        "mkt_cap": 249.9,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 13.19,
@@ -3197,40 +3185,16 @@
         "atr_pct": 2.5
       },
       {
-        "symbol": "ALIVUS",
-        "price": 1565.0,
-        "rsi_w": 70.1,
-        "chg_open_w": 4.34,
-        "high_52w": 1593.9,
-        "mkt_cap": 192.1,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 50.81,
-        "atr_pct": 3.25
-      },
-      {
         "symbol": "SHADOWFAX",
         "price": 333.95,
         "rsi_w": 71.0,
         "chg_open_w": 6.3,
         "high_52w": 341.0,
-        "mkt_cap": 196.0,
+        "mkt_cap": 196.7,
         "sector": "Logistics, Shipping & Aviation",
         "date": "31 Dec",
         "atr": 12.25,
         "atr_pct": 3.67
-      },
-      {
-        "symbol": "EMAMILTD",
-        "price": 436.8,
-        "rsi_w": 60.1,
-        "chg_open_w": 10.01,
-        "high_52w": 518.16,
-        "mkt_cap": 190.7,
-        "sector": "FMCG, Food & Beverages",
-        "date": "31 Dec",
-        "atr": 13.82,
-        "atr_pct": 3.16
       },
       {
         "symbol": "LUMAXTECH",
@@ -3245,6 +3209,42 @@
         "atr_pct": 4.17
       },
       {
+        "symbol": "ALIVUS",
+        "price": 1565.0,
+        "rsi_w": 70.1,
+        "chg_open_w": 4.34,
+        "high_52w": 1593.9,
+        "mkt_cap": 192.5,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 50.81,
+        "atr_pct": 3.25
+      },
+      {
+        "symbol": "EMAMILTD",
+        "price": 436.8,
+        "rsi_w": 60.1,
+        "chg_open_w": 10.01,
+        "high_52w": 518.16,
+        "mkt_cap": 187.5,
+        "sector": "FMCG, Food & Beverages",
+        "date": "31 Dec",
+        "atr": 13.82,
+        "atr_pct": 3.16
+      },
+      {
+        "symbol": "TBOTEK",
+        "price": 1660.6,
+        "rsi_w": 59.2,
+        "chg_open_w": 12.48,
+        "high_52w": 1772.5,
+        "mkt_cap": 180.3,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 64.32,
+        "atr_pct": 3.87
+      },
+      {
         "symbol": "SUDEEPPHRM",
         "price": 1549.0,
         "rsi_w": 71.5,
@@ -3255,30 +3255,6 @@
         "date": "31 Dec",
         "atr": 75.34,
         "atr_pct": 4.86
-      },
-      {
-        "symbol": "KFINTECH",
-        "price": 995.0,
-        "rsi_w": 56.8,
-        "chg_open_w": 3.18,
-        "high_52w": 1088.17,
-        "mkt_cap": 172.0,
-        "sector": "Banking & Financials",
-        "date": "31 Dec",
-        "atr": 29.24,
-        "atr_pct": 2.94
-      },
-      {
-        "symbol": "SEDEMAC",
-        "price": 3754.7,
-        "rsi_w": 73.1,
-        "chg_open_w": 2.42,
-        "high_52w": 3869.2,
-        "mkt_cap": 165.8,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 145.24,
-        "atr_pct": 3.87
       },
       {
         "symbol": "JSWCEMENT",
@@ -3293,27 +3269,39 @@
         "atr_pct": 2.77
       },
       {
+        "symbol": "KFINTECH",
+        "price": 995.0,
+        "rsi_w": 56.8,
+        "chg_open_w": 3.18,
+        "high_52w": 1088.17,
+        "mkt_cap": 172.1,
+        "sector": "Banking & Financials",
+        "date": "31 Dec",
+        "atr": 29.24,
+        "atr_pct": 2.94
+      },
+      {
         "symbol": "RKFORGE",
         "price": 915.15,
         "rsi_w": 68.5,
         "chg_open_w": 4.18,
         "high_52w": 930.9,
-        "mkt_cap": 166.7,
+        "mkt_cap": 169.8,
         "sector": "Automobiles & Auto Parts",
         "date": "31 Dec",
         "atr": 32.06,
         "atr_pct": 3.5
       },
       {
-        "symbol": "TBOTEK",
-        "price": 1660.6,
-        "rsi_w": 59.2,
-        "chg_open_w": 12.48,
-        "high_52w": 1772.5,
-        "mkt_cap": 180.3,
+        "symbol": "SEDEMAC",
+        "price": 3754.7,
+        "rsi_w": 73.1,
+        "chg_open_w": 2.42,
+        "high_52w": 3869.2,
+        "mkt_cap": 166.1,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
-        "atr": 64.32,
+        "atr": 145.24,
         "atr_pct": 3.87
       },
       {
@@ -3334,23 +3322,11 @@
         "rsi_w": 53.4,
         "chg_open_w": 2.62,
         "high_52w": 1536.0,
-        "mkt_cap": 151.7,
+        "mkt_cap": 151.9,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 40.12,
         "atr_pct": 3.11
-      },
-      {
-        "symbol": "METROPOLIS",
-        "price": 666.65,
-        "rsi_w": 70.9,
-        "chg_open_w": 5.52,
-        "high_52w": 680.15,
-        "mkt_cap": 138.3,
-        "sector": "Pharma & Healthcare",
-        "date": "31 Dec",
-        "atr": 23.11,
-        "atr_pct": 3.47
       },
       {
         "symbol": "BALRAMCHIN",
@@ -3365,12 +3341,24 @@
         "atr_pct": 3.32
       },
       {
+        "symbol": "METROPOLIS",
+        "price": 666.65,
+        "rsi_w": 70.9,
+        "chg_open_w": 5.52,
+        "high_52w": 680.15,
+        "mkt_cap": 138.4,
+        "sector": "Pharma & Healthcare",
+        "date": "31 Dec",
+        "atr": 23.11,
+        "atr_pct": 3.47
+      },
+      {
         "symbol": "AMAGI",
         "price": 599.3,
         "rsi_w": 60.0,
         "chg_open_w": 5.33,
         "high_52w": 727.4,
-        "mkt_cap": 131.9,
+        "mkt_cap": 133.5,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 22.62,
@@ -3581,18 +3569,6 @@
         "atr_pct": 4.23
       },
       {
-        "symbol": "HARSHA",
-        "price": 528.65,
-        "rsi_w": 68.4,
-        "chg_open_w": 3.7,
-        "high_52w": 556.9,
-        "mkt_cap": 48.1,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 22.95,
-        "atr_pct": 4.34
-      },
-      {
         "symbol": "ZOTA",
         "price": 1404.0,
         "rsi_w": 57.1,
@@ -3605,12 +3581,36 @@
         "atr_pct": 3.26
       },
       {
+        "symbol": "HARSHA",
+        "price": 528.65,
+        "rsi_w": 68.4,
+        "chg_open_w": 3.7,
+        "high_52w": 556.9,
+        "mkt_cap": 48.1,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 22.95,
+        "atr_pct": 4.34
+      },
+      {
+        "symbol": "SHOPERSTOP",
+        "price": 430.7,
+        "rsi_w": 61.7,
+        "chg_open_w": 4.82,
+        "high_52w": 442.0,
+        "mkt_cap": 47.5,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 17.34,
+        "atr_pct": 4.03
+      },
+      {
         "symbol": "DPABHUSHAN",
         "price": 2060.8,
         "rsi_w": 62.4,
         "chg_open_w": 2.69,
         "high_52w": 2495.0,
-        "mkt_cap": 47.0,
+        "mkt_cap": 47.1,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 88.78,
@@ -3629,16 +3629,16 @@
         "atr_pct": 3.61
       },
       {
-        "symbol": "SHOPERSTOP",
-        "price": 430.7,
-        "rsi_w": 61.7,
-        "chg_open_w": 4.82,
-        "high_52w": 442.0,
-        "mkt_cap": 47.5,
-        "sector": "Diversified & Conglomerates",
+        "symbol": "PARAGMILK",
+        "price": 362.85,
+        "rsi_w": 63.3,
+        "chg_open_w": 2.27,
+        "high_52w": 404.05,
+        "mkt_cap": 45.6,
+        "sector": "FMCG, Food & Beverages",
         "date": "31 Dec",
-        "atr": 17.34,
-        "atr_pct": 4.03
+        "atr": 20.57,
+        "atr_pct": 5.67
       },
       {
         "symbol": "HAWKINCOOK",
@@ -3653,24 +3653,12 @@
         "atr_pct": 1.58
       },
       {
-        "symbol": "PARAGMILK",
-        "price": 362.85,
-        "rsi_w": 63.3,
-        "chg_open_w": 2.27,
-        "high_52w": 404.05,
-        "mkt_cap": 45.6,
-        "sector": "FMCG, Food & Beverages",
-        "date": "31 Dec",
-        "atr": 20.57,
-        "atr_pct": 5.67
-      },
-      {
         "symbol": "AIMTRON",
         "price": 2094.05,
         "rsi_w": 66.5,
         "chg_open_w": 8.1,
         "high_52w": 2105.0,
-        "mkt_cap": 43.6,
+        "mkt_cap": 45.1,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 88.52,
@@ -3713,18 +3701,6 @@
         "atr_pct": 4.41
       },
       {
-        "symbol": "ESAFSFB",
-        "price": 41.8,
-        "rsi_w": 53.9,
-        "chg_open_w": 5.42,
-        "high_52w": 48.4,
-        "mkt_cap": 21.6,
-        "sector": "Banking & Financials",
-        "date": "31 Dec",
-        "atr": 1.76,
-        "atr_pct": 4.22
-      },
-      {
         "symbol": "THEJO",
         "price": 2046.2,
         "rsi_w": 54.6,
@@ -3735,6 +3711,18 @@
         "date": "31 Dec",
         "atr": 69.62,
         "atr_pct": 3.4
+      },
+      {
+        "symbol": "ESAFSFB",
+        "price": 41.8,
+        "rsi_w": 53.9,
+        "chg_open_w": 5.42,
+        "high_52w": 48.4,
+        "mkt_cap": 21.6,
+        "sector": "Banking & Financials",
+        "date": "31 Dec",
+        "atr": 1.76,
+        "atr_pct": 4.22
       },
       {
         "symbol": "RACLGEAR",
@@ -3754,12 +3742,12 @@
         "symbol": "KOTAKBANK",
         "price": 521.7,
         "rsi": 58.2,
-        "rel_vol": 1.22,
+        "rel_vol": 1.13,
         "chg_open": 3.04,
         "setup_type": "EMA20 Bounce",
         "support_lvl": 513.37,
         "stop_risk": 3.0,
-        "mkt_cap": 5189.7,
+        "mkt_cap": 5191.0,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 11.4,
@@ -3769,7 +3757,7 @@
         "symbol": "M&M",
         "price": 3480.3,
         "rsi": 56.3,
-        "rel_vol": 1.09,
+        "rel_vol": 0.99,
         "chg_open": 2.27,
         "setup_type": "EMA20 Bounce",
         "support_lvl": 3443.23,
@@ -3784,7 +3772,7 @@
         "symbol": "ETERNAL",
         "price": 417.0,
         "rsi": 67.9,
-        "rel_vol": 0.6,
+        "rel_vol": 0.57,
         "chg_open": 0.85,
         "setup_type": "EMA20 Bounce",
         "support_lvl": 401.04,
@@ -3799,7 +3787,7 @@
         "symbol": "BAJAJ-AUTO",
         "price": 10840.0,
         "rsi": 61.6,
-        "rel_vol": 1.97,
+        "rel_vol": 1.93,
         "chg_open": 4.23,
         "setup_type": "EMA20 Bounce",
         "support_lvl": 10454.81,
@@ -3819,7 +3807,7 @@
         "setup_type": "EMA20 Bounce",
         "support_lvl": 8301.64,
         "stop_risk": 2.8,
-        "mkt_cap": 2329.5,
+        "mkt_cap": 2329.7,
         "sector": "Automobiles & Auto Parts",
         "date": "31 Dec",
         "atr": 168.78,
@@ -3844,7 +3832,7 @@
         "symbol": "TRENT",
         "price": 3378.0,
         "rsi": 64.5,
-        "rel_vol": 0.5,
+        "rel_vol": 0.48,
         "chg_open": 2.07,
         "setup_type": "EMA20 Bounce",
         "support_lvl": 3248.69,
@@ -3889,7 +3877,7 @@
         "symbol": "APOLLOHOSP",
         "price": 9618.0,
         "rsi": 64.3,
-        "rel_vol": 0.66,
+        "rel_vol": 0.63,
         "chg_open": 2.61,
         "setup_type": "EMA20 Bounce",
         "support_lvl": 9404.07,
@@ -3919,7 +3907,7 @@
         "symbol": "INDHOTEL",
         "price": 925.3,
         "rsi": 61.2,
-        "rel_vol": 0.94,
+        "rel_vol": 0.91,
         "chg_open": 2.02,
         "setup_type": "EMA20 Bounce",
         "support_lvl": 900.63,
@@ -3939,7 +3927,7 @@
         "setup_type": "EMA20 Bounce",
         "support_lvl": 266.28,
         "stop_risk": 5.0,
-        "mkt_cap": 1285.9,
+        "mkt_cap": 1287.7,
         "sector": "Retail, Fashion & Textiles",
         "date": "31 Dec",
         "atr": 10.45,
@@ -3949,12 +3937,12 @@
         "symbol": "MANKIND",
         "price": 2846.5,
         "rsi": 61.4,
-        "rel_vol": 1.12,
+        "rel_vol": 1.09,
         "chg_open": 2.58,
         "setup_type": "EMA20 Bounce",
         "support_lvl": 2782.8,
         "stop_risk": 3.4,
-        "mkt_cap": 1175.7,
+        "mkt_cap": 1175.8,
         "sector": "Pharma & Healthcare",
         "date": "31 Dec",
         "atr": 60.77,
@@ -3964,12 +3952,12 @@
         "symbol": "NYKAA",
         "price": 385.6,
         "rsi": 61.3,
-        "rel_vol": 0.5,
+        "rel_vol": 0.47,
         "chg_open": 0.47,
         "setup_type": "EMA20 Bounce",
         "support_lvl": 374.98,
         "stop_risk": 4.1,
-        "mkt_cap": 1104.5,
+        "mkt_cap": 1105.0,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 9.68,
@@ -3999,7 +3987,7 @@
         "setup_type": "EMA20 Bounce",
         "support_lvl": 1679.59,
         "stop_risk": 4.2,
-        "mkt_cap": 866.0,
+        "mkt_cap": 866.4,
         "sector": "Banking & Financials",
         "date": "31 Dec",
         "atr": 37.57,
@@ -4009,7 +3997,7 @@
         "symbol": "ALKEM",
         "price": 5304.5,
         "rsi": 55.3,
-        "rel_vol": 0.95,
+        "rel_vol": 0.93,
         "chg_open": 1.19,
         "setup_type": "EMA20 Bounce",
         "support_lvl": 5241.24,
@@ -4039,7 +4027,7 @@
         "symbol": "PETRONET",
         "price": 336.95,
         "rsi": 52.6,
-        "rel_vol": 1.27,
+        "rel_vol": 1.24,
         "chg_open": 0.55,
         "setup_type": "EMA20 Bounce",
         "support_lvl": 336.44,
@@ -4059,7 +4047,7 @@
         "setup_type": "EMA20 Bounce",
         "support_lvl": 620.07,
         "stop_risk": 4.2,
-        "mkt_cap": 376.6,
+        "mkt_cap": 376.7,
         "sector": "Pharma & Healthcare",
         "date": "31 Dec",
         "atr": 21.2,
@@ -4081,21 +4069,6 @@
         "atr_pct": 3.21
       },
       {
-        "symbol": "EXIDEIND",
-        "price": 408.55,
-        "rsi": 57.6,
-        "rel_vol": 1.62,
-        "chg_open": 3.2,
-        "setup_type": "EMA20 Bounce",
-        "support_lvl": 397.78,
-        "stop_risk": 5.3,
-        "mkt_cap": 347.3,
-        "sector": "Automobiles & Auto Parts",
-        "date": "31 Dec",
-        "atr": 13.11,
-        "atr_pct": 3.21
-      },
-      {
         "symbol": "URBANCO",
         "price": 204.36,
         "rsi": 62.3,
@@ -4109,6 +4082,21 @@
         "date": "31 Dec",
         "atr": 8.76,
         "atr_pct": 4.29
+      },
+      {
+        "symbol": "EXIDEIND",
+        "price": 408.55,
+        "rsi": 57.6,
+        "rel_vol": 1.62,
+        "chg_open": 3.2,
+        "setup_type": "EMA20 Bounce",
+        "support_lvl": 397.78,
+        "stop_risk": 5.3,
+        "mkt_cap": 347.3,
+        "sector": "Automobiles & Auto Parts",
+        "date": "31 Dec",
+        "atr": 13.11,
+        "atr_pct": 3.21
       },
       {
         "symbol": "KIMS",
@@ -4194,7 +4182,7 @@
         "setup_type": "Breakout + MA",
         "support_lvl": 561.0,
         "stop_risk": 4.1,
-        "mkt_cap": 189.7,
+        "mkt_cap": 189.9,
         "sector": "FMCG, Food & Beverages",
         "date": "31 Dec",
         "atr": 20.09,
@@ -4209,26 +4197,11 @@
         "setup_type": "EMA20 Bounce",
         "support_lvl": 870.54,
         "stop_risk": 4.7,
-        "mkt_cap": 166.7,
+        "mkt_cap": 169.8,
         "sector": "Automobiles & Auto Parts",
         "date": "31 Dec",
         "atr": 32.06,
         "atr_pct": 3.5
-      },
-      {
-        "symbol": "PRIVISCL",
-        "price": 4109.7,
-        "rsi": 65.4,
-        "rel_vol": 0.82,
-        "chg_open": 1.02,
-        "setup_type": "Breakout + MA",
-        "support_lvl": 4010.0,
-        "stop_risk": 2.6,
-        "mkt_cap": 160.5,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 110.98,
-        "atr_pct": 2.7
       },
       {
         "symbol": "CORONA",
@@ -4246,6 +4219,21 @@
         "atr_pct": 3.36
       },
       {
+        "symbol": "PRIVISCL",
+        "price": 4109.7,
+        "rsi": 65.4,
+        "rel_vol": 0.83,
+        "chg_open": 1.02,
+        "setup_type": "Breakout + MA",
+        "support_lvl": 4010.0,
+        "stop_risk": 2.6,
+        "mkt_cap": 160.5,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 110.98,
+        "atr_pct": 2.7
+      },
+      {
         "symbol": "QPOWER",
         "price": 1692.1,
         "rsi": 53.6,
@@ -4254,7 +4242,7 @@
         "setup_type": "EMA20 Bounce",
         "support_lvl": 1670.64,
         "stop_risk": 5.1,
-        "mkt_cap": 131.0,
+        "mkt_cap": 137.7,
         "sector": "Capital Goods & Engineering",
         "date": "31 Dec",
         "atr": 76.26,
@@ -4269,7 +4257,7 @@
         "setup_type": "EMA20 Bounce",
         "support_lvl": 571.82,
         "stop_risk": 4.1,
-        "mkt_cap": 131.9,
+        "mkt_cap": 133.5,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 22.62,
@@ -4284,7 +4272,7 @@
         "setup_type": "EMA20 Bounce",
         "support_lvl": 531.3,
         "stop_risk": 7.2,
-        "mkt_cap": 102.6,
+        "mkt_cap": 104.8,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 18.44,
@@ -4329,7 +4317,7 @@
         "setup_type": "EMA20 Bounce",
         "support_lvl": 972.29,
         "stop_risk": 3.4,
-        "mkt_cap": 91.4,
+        "mkt_cap": 91.5,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 29.11,
@@ -4374,26 +4362,11 @@
         "setup_type": "EMA20 Bounce",
         "support_lvl": 713.22,
         "stop_risk": 6.6,
-        "mkt_cap": 76.1,
+        "mkt_cap": 76.2,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 31.44,
         "atr_pct": 4.39
-      },
-      {
-        "symbol": "KAMAHOLD",
-        "price": 2342.2,
-        "rsi": 55.1,
-        "rel_vol": 3.39,
-        "chg_open": 0.86,
-        "setup_type": "EMA20 Bounce",
-        "support_lvl": 2329.48,
-        "stop_risk": 1.0,
-        "mkt_cap": 75.2,
-        "sector": "Banking & Financials",
-        "date": "31 Dec",
-        "atr": 39.59,
-        "atr_pct": 1.69
       },
       {
         "symbol": "ORKLAINDIA",
@@ -4411,6 +4384,21 @@
         "atr_pct": 2.78
       },
       {
+        "symbol": "KAMAHOLD",
+        "price": 2342.2,
+        "rsi": 55.1,
+        "rel_vol": 3.42,
+        "chg_open": 0.86,
+        "setup_type": "EMA20 Bounce",
+        "support_lvl": 2329.48,
+        "stop_risk": 1.0,
+        "mkt_cap": 75.2,
+        "sector": "Banking & Financials",
+        "date": "31 Dec",
+        "atr": 39.59,
+        "atr_pct": 1.69
+      },
+      {
         "symbol": "ISGEC",
         "price": 1019.8,
         "rsi": 57.2,
@@ -4426,21 +4414,6 @@
         "atr_pct": 3.24
       },
       {
-        "symbol": "ACI",
-        "price": 548.1,
-        "rsi": 57.5,
-        "rel_vol": 2.58,
-        "chg_open": 3.18,
-        "setup_type": "EMA20 Bounce",
-        "support_lvl": 534.89,
-        "stop_risk": 3.5,
-        "mkt_cap": 67.7,
-        "sector": "Diversified & Conglomerates",
-        "date": "31 Dec",
-        "atr": 24.27,
-        "atr_pct": 4.43
-      },
-      {
         "symbol": "GOKEX",
         "price": 940.1,
         "rsi": 68.0,
@@ -4454,6 +4427,21 @@
         "date": "31 Dec",
         "atr": 34.87,
         "atr_pct": 3.71
+      },
+      {
+        "symbol": "ACI",
+        "price": 548.1,
+        "rsi": 57.5,
+        "rel_vol": 2.58,
+        "chg_open": 3.18,
+        "setup_type": "EMA20 Bounce",
+        "support_lvl": 534.89,
+        "stop_risk": 3.5,
+        "mkt_cap": 67.7,
+        "sector": "Diversified & Conglomerates",
+        "date": "31 Dec",
+        "atr": 24.27,
+        "atr_pct": 4.43
       },
       {
         "symbol": "DODLA",
@@ -4509,7 +4497,7 @@
         "setup_type": "Breakout + MA",
         "support_lvl": 2020.95,
         "stop_risk": 10.9,
-        "mkt_cap": 43.6,
+        "mkt_cap": 45.1,
         "sector": "Diversified & Conglomerates",
         "date": "31 Dec",
         "atr": 88.52,
@@ -4524,7 +4512,7 @@
         "setup_type": "EMA20 Bounce",
         "support_lvl": 404.3,
         "stop_risk": 4.3,
-        "mkt_cap": 40.4,
+        "mkt_cap": 40.5,
         "sector": "Metals, Mining & Steel",
         "date": "31 Dec",
         "atr": 17.41,
@@ -4606,8 +4594,8 @@
         "atr_pct": 4.56
       }
     ],
-    "timestamp": "31 Dec 2026, 11:47 PM IST",
-    "elapsed_seconds": 134.8,
+    "timestamp": "01 Jan 2027, 01:47 AM IST",
+    "elapsed_seconds": 111.4,
     "source": "github-actions"
   }
 }
